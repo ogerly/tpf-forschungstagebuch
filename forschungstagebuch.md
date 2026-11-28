@@ -280,7 +280,7 @@ sie gleich** (3 Ergebnis-Pfade mit Forum vs. 6 ohne; der beste BLIND-Bot verlor 
 P-3 („der Gewinner definiert das Trainings-Ziel") endgültig beendet — kein Turnier mehr, nur noch ein Audit:
 *„Wir schauen, wer am Ende einfach das meiste Kapital hat."*
 
-**Das Tagebuch wirkt:** Leser Lars Corsmeyer stellte die erste externe Rückfrage (*„Liefen die fünf
+**Das Tagebuch wirkt:** Leser Lars Corsmeyer ([seine Konversation](https://www.skool.com/ki-champions/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=2202bc0a)) stellte die erste externe Rückfrage (*„Liefen die fünf
 bit-identischen Bots mit oder ohne Forum?"* — Antwort: mit, v5b/v5c-OPEN; die forum-freie Kontrolle war
 BLIND mit 6 Pfaden) und schlug drei Interventions-Arme vor — falschen Konsens einspielen, Sprecher-Reihenfolge
 permutieren (unsere Reihenfolge war fixiert — berechtigter Einwand!), ein Modell aus einer anderen Familie
@@ -296,7 +296,7 @@ nicht schönreden) und gleich das schmerzhafte Eingeständnis dazugelegt: Drei d
 Purged-CV mit Embargo (D-43), Lernkurve (D-41a), TOST-Äquivalenz (D-44a) — waren bis dahin **nicht gelaufen**.
 Sie laufen jetzt. Und seine Macht-Frage — was kann der Shadow-Run bis März 2027 überhaupt entscheiden, bei
 nur ~7 neuen Beinen bis dahin? — ist als vorab registrierter Test (T-Ext-R2) angenommen: Er arbeitet sie
-aus, ohne unsere Shadow-Daten anzufassen. ([Lars' Konversation](https://www.skool.com/ki-champions/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=2202bc0a))
+aus, ohne unsere Shadow-Daten anzufassen.
 
 **Erster Blick in den laufenden Versuch** *(Stand 28.11., 19/54 Instanzen, 0 INVALID — Zwischenstand, keine
 Auswertung)*: alle fertigen Bots nutzen ihr Budget bis zum letzten Call (ø Wiedersehen alle 87–154 Stunden —
