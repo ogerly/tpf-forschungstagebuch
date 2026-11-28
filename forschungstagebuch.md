@@ -296,6 +296,23 @@ Seed-Rauschen?** Die Vollmatrix (54 Instanzen: 9 Bots × 3 Seeds × 2 Arme) läu
 
 ---
 
+## Visual-Anhang A — Der Flug durch den Zustandsraum *(28. November)*
+
+Was soll ich sehen? **Jeder Punkt ist ein 12h-Zustand von BTC seit August 2017** — und nicht nur Preis
+gegen Zeit: Die vertikale Achse ist der Kurs (log-Skala), die Tiefe ist der **Abstand zur MA200** — kausal,
+jeder Punkt kennt nur den SMA200-Stand, der zu diesem Zeitpunkt tatsächlich bekannt war. Die Farbe ist die
+bestätigte Bein-Richtung (D-53): grün = aufwärts, rot = abwärts; die goldenen Knoten sind die bestätigten
+Pivots — genau die Hochs und Tiefs, die unsere Labels tragen. Was man sofort sieht: die großen
+Abwärts-Beine (2018, 2022) sind genau die Phasen, in denen der Kurs TIEF unter der MA200 fliegt —
+*„es war schon doppelt so hoch"* ist hier eine Achse, keine Erinnerung. Ziehen zum Drehen, Scrollen zum
+Zoomen — alles läuft lokal, es werden keine Daten gesendet.
+
+*Beleg: `data/BTCUSDT_12h.npy` + `data/BTCUSDT_1d.npy` (M1-Quellen) → SMA200 + `zigzag_confirm`
+k3×σ_sel = 0,071839 (D-53) · 1.587 Zustände (hart gesampelt aus 6.744 12h-Bars) · 282 bestätigte Pivots ·
+Selbsttests 7/7 inkl. Kausalitäts-Stichprobe · I-7: deskriptiv, kein Claim.*
+
+---
+
 ## Was wir bis hier gelernt haben
 
 1. **Der MA-Zustand allein ist kein Handels-Edge** — drei unabhängige Messungen, ein Urteil.
