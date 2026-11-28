@@ -286,6 +286,18 @@ BLIND mit 6 Pfaden) und schlug drei Interventions-Arme vor — falschen Konsens 
 permutieren (unsere Reihenfolge war fixiert — berechtigter Einwand!), ein Modell aus einer anderen Familie
 ins Forum setzen. Genau die Kausal-Tests, die uns noch fehlen. Registriert, warten auf GO.
 
+**Das Tagebuch wirkt (2):** Das Posting läuft inzwischen in ~15 Skool-Foren — zwei Antworten sind es bisher,
+und beide haben das Projekt weitergebracht. **Rolf Hafner** ([seine Konversation](https://www.skool.com/ki-vordenker-unternehmer/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=8806726b))
+hat im Kleinen repliziert — öffentliche 1h-Daten, 4 statt 9 Zeitebenen — und kommt auf genau unsere
+208 Wendepunkte (der registrierte D-38-Anker, 12h k3) und nah an unsere Fehlerwerte. Dann korrigierte er
+uns: Seine −10/−1-%-Werte sind Kreuzvalidierung (innerhalb 2018–2024), kein Out-of-Sample — unsere erste
+Antwort hatte daraus mehr abgeleitet, als sie hergeben. Wir haben die Unterlagen korrigiert (Record,
+nicht schönreden) und gleich das schmerzhafte Eingeständnis dazugelegt: Drei der registrierten Prüfungen —
+Purged-CV mit Embargo (D-43), Lernkurve (D-41a), TOST-Äquivalenz (D-44a) — waren bis dahin **nicht gelaufen**.
+Sie laufen jetzt. Und seine Macht-Frage — was kann der Shadow-Run bis März 2027 überhaupt entscheiden, bei
+nur ~7 neuen Beinen bis dahin? — ist als vorab registrierter Test (T-Ext-R2) angenommen: Er arbeitet sie
+aus, ohne unsere Shadow-Daten anzufassen. ([Lars' Konversation](https://www.skool.com/ki-champions/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=2202bc0a))
+
 **Erster Blick in den laufenden Versuch** *(Stand 28.11., 19/54 Instanzen, 0 INVALID — Zwischenstand, keine
 Auswertung)*: alle fertigen Bots nutzen ihr Budget bis zum letzten Call (ø Wiedersehen alle 87–154 Stunden —
 170 Blicke decken nur ~3 Jahre des 8,6-Jahres-Fensters ab, dann frieren sie ein). Endkapital-Spanne bisher
