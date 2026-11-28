@@ -66,6 +66,11 @@ hr { border:0; border-top:1px solid #21262d; margin:2.5rem 0; }
 .scene-err { position:absolute; inset:0; display:flex; align-items:center;
              justify-content:center; color:var(--red); font-size:.9rem; padding:1rem;
              text-align:center; }
+.scene-toggle { position:absolute; top:.6rem; left:.8rem; display:flex; gap:.4rem; }
+.scene-toggle button { background:rgba(13,17,23,.75); color:var(--mut);
+                       border:1px solid #21262d; border-radius:999px; padding:.2rem .7rem;
+                       font-size:.75rem; cursor:pointer; font-family:inherit; }
+.scene-toggle button.on { color:var(--gold); border-color:var(--gold); }
 """
 
 
@@ -115,6 +120,8 @@ _INIT_JS = r"""
       controls.enableDamping = true; controls.dampingFactor = 0.06;
       controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
       controls.addEventListener('start', function () { controls.autoRotate = false; });
+      var gClassic = new THREE.Group(), gGlow = new THREE.Group();
+      scene.add(gClassic); scene.add(gGlow);
       var D = JSON.parse(document.getElementById('s1-data').textContent);
       var P = D.points, V = D.pivots;
       var t0 = P[0][0], t1 = P[P.length - 1][0];
@@ -127,19 +134,19 @@ _INIT_JS = r"""
       for (i = 0; i < P.length; i++) { pos[i * 3] = X(P[i][0]); pos[i * 3 + 1] = Y(P[i][1]); pos[i * 3 + 2] = Z(P[i][2]); }
       var gLine = new THREE.BufferGeometry();
       gLine.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Line(gLine, new THREE.LineBasicMaterial({ color: 0x8b949e, transparent: true, opacity: 0.3 })));
+      gClassic.add(new THREE.Line(gLine, new THREE.LineBasicMaterial({ color: 0x8b949e, transparent: true, opacity: 0.3 })));
       var cols = new Float32Array(P.length * 3);
       var cUp = new THREE.Color(0x3fb950), cDn = new THREE.Color(0xf85149), c;
       for (i = 0; i < P.length; i++) { c = (P[i][3] === 1 ? cUp : cDn); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b; }
       var gPts = new THREE.BufferGeometry();
       gPts.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       gPts.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-      scene.add(new THREE.Points(gPts, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.95 })));
+      gClassic.add(new THREE.Points(gPts, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.95 })));
       var pv = new Float32Array(V.length * 3);
       for (i = 0; i < V.length; i++) { pv[i * 3] = X(V[i][0]); pv[i * 3 + 1] = Y(V[i][1]); pv[i * 3 + 2] = 0; }
       var gPv = new THREE.BufferGeometry();
       gPv.setAttribute('position', new THREE.BufferAttribute(pv, 3));
-      scene.add(new THREE.Points(gPv, new THREE.PointsMaterial({ size: 3.6, color: 0xd29922 })));
+      gClassic.add(new THREE.Points(gPv, new THREE.PointsMaterial({ size: 3.6, color: 0xd29922 })));
       var axMat = new THREE.LineBasicMaterial({ color: 0x30363d });
       function axis(a, b) {
         var g = new THREE.BufferGeometry();
@@ -149,6 +156,64 @@ _INIT_JS = r"""
       axis([-30, -7, -11], [30, -7, -11]);
       axis([-30, -7, -11], [-30, 11, -11]);
       axis([-30, -7, -11], [-30, -7, 11]);
+      // --- Modus „Kaskaden-Glow“ (Bild-Stil): additive Sprites, MA200-Goldstrom, Pivot-Lichtsäulen ---
+      function glowTex() {
+        var c = document.createElement('canvas'); c.width = c.height = 64;
+        var g2 = c.getContext('2d');
+        var gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, 'rgba(255,255,255,1)');
+        gr.addColorStop(0.35, 'rgba(255,255,255,0.45)');
+        gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
+      }
+      var tex = glowTex();
+      // Modus „Kaskaden-Glow“: additive Sprites, MA200-Goldstrom, Pivot-Lichtsäulen
+      var glowMat = new THREE.PointsMaterial({ size: 7.5, map: tex, vertexColors: true, transparent: true,
+        opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
+      gGlow.add(new THREE.Points(gPts, glowMat));
+      // MA200-Goldstrom: ma = p / (1 + dist/100) — kausal abgeleitet aus demselben Datenfeld
+      var maPos = new Float32Array(P.length * 3);
+      for (i = 0; i < P.length; i++) {
+        var ma = P[i][1] / (1.0 + P[i][2] / 100.0);
+        maPos[i * 3] = X(P[i][0]); maPos[i * 3 + 1] = Y(ma); maPos[i * 3 + 2] = 0;
+      }
+      var gMa = new THREE.BufferGeometry();
+      gMa.setAttribute('position', new THREE.BufferAttribute(maPos, 3));
+      gGlow.add(new THREE.Line(gMa, new THREE.LineBasicMaterial({ color: 0xd29922, transparent: true,
+        opacity: 0.85, blending: THREE.AdditiveBlending })));
+      // Lichtsäulen: Kurs ↔ MA200 (die Länge der Säule IST der MA200-Abstand)
+      var pil = new Float32Array(P.length * 6);
+      for (i = 0; i < P.length; i++) {
+        pil[i * 6] = pos[i * 3]; pil[i * 6 + 1] = maPos[i * 3 + 1]; pil[i * 6 + 2] = 0;
+        pil[i * 6 + 3] = pos[i * 3]; pil[i * 6 + 4] = pos[i * 3 + 1]; pil[i * 6 + 5] = pos[i * 3 + 2];
+      }
+      var gPil = new THREE.BufferGeometry();
+      gPil.setAttribute('position', new THREE.BufferAttribute(pil, 3));
+      gGlow.add(new THREE.LineSegments(gPil, new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true,
+        opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })));
+      // Pivot-Bursts: Lichtsäulen bis zum bestätigten Hoch/Tief
+      var beam = new Float32Array(V.length * 6);
+      for (i = 0; i < V.length; i++) {
+        beam[i * 6] = X(V[i][0]); beam[i * 6 + 1] = -7; beam[i * 6 + 2] = 0;
+        beam[i * 6 + 3] = X(V[i][0]); beam[i * 6 + 4] = Y(V[i][1]); beam[i * 6 + 5] = 0;
+      }
+      var gBeam = new THREE.BufferGeometry();
+      gBeam.setAttribute('position', new THREE.BufferAttribute(beam, 3));
+      gGlow.add(new THREE.LineSegments(gBeam, new THREE.LineBasicMaterial({ color: 0xd29922, transparent: true,
+        opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })));
+      gGlow.add(new THREE.Points(gPv, new THREE.PointsMaterial({ size: 9, map: tex, color: 0xffd97a,
+        transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })));
+      var btnGlow = document.getElementById('s1-btn-glow');
+      var btnClassic = document.getElementById('s1-btn-classic');
+      function setMode(glow) {
+        gGlow.visible = glow; gClassic.visible = !glow;
+        if (btnGlow) btnGlow.className = glow ? 'on' : '';
+        if (btnClassic) btnClassic.className = glow ? '' : 'on';
+      }
+      if (btnGlow) btnGlow.onclick = function () { setMode(true); };
+      if (btnClassic) btnClassic.onclick = function () { setMode(false); };
+      setMode(true);
       function fit() {
         var w = wrap.clientWidth || 860;
         renderer.setSize(w, 520, false);
@@ -185,6 +250,10 @@ def _inject_scene(body: str, scene_scripts: str) -> str:
     frame = (
         '<div class="scene-frame" id="s1-wrap">'
         '<canvas id="s1-canvas"></canvas>'
+        '<div class="scene-toggle">'
+        '<button id="s1-btn-glow" type="button">Kaskaden-Glow</button>'
+        '<button id="s1-btn-classic" type="button">Trajektorie</button>'
+        '</div>'
         '<div class="scene-hint">Ziehen: drehen · Scrollen: zoomen · Rechte Maus: verschieben</div>'
         '<div class="scene-legend">'
         '<span><i style="background:#3fb950"></i>Bein aufwärts (D-53)</span>'
