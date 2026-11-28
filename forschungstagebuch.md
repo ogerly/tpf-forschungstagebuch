@@ -280,7 +280,7 @@ sie gleich** (3 Ergebnis-Pfade mit Forum vs. 6 ohne; der beste BLIND-Bot verlor 
 P-3 („der Gewinner definiert das Trainings-Ziel") endgültig beendet — kein Turnier mehr, nur noch ein Audit:
 *„Wir schauen, wer am Ende einfach das meiste Kapital hat."*
 
-**Das Tagebuch wirkt:** Leser Lars Corsmeyer ([seine Konversation](https://www.skool.com/ki-champions/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=2202bc0a)) stellte die erste externe Rückfrage (*„Liefen die fünf
+**Das Tagebuch wirkt:** Leser **Lars Corsmeyer** ([seine Konversation](https://www.skool.com/ki-champions/wie-lesbar-ist-der-zustand-eines-marktes-ein-offenes-experiment-mit-gleitenden-durchschnitten-als-tiefpassfiltern?p=2202bc0a)) stellte die erste externe Rückfrage (*„Liefen die fünf
 bit-identischen Bots mit oder ohne Forum?"* — Antwort: mit, v5b/v5c-OPEN; die forum-freie Kontrolle war
 BLIND mit 6 Pfaden) und schlug drei Interventions-Arme vor — falschen Konsens einspielen, Sprecher-Reihenfolge
 permutieren (unsere Reihenfolge war fixiert — berechtigter Einwand!), ein Modell aus einer anderen Familie
