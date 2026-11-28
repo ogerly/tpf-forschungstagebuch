@@ -50,8 +50,8 @@ hr { border:0; border-top:1px solid #21262d; margin:2.5rem 0; }
 </style></head><body><main>
 <span class="badge">🔭 TPF — Tiefpassfilter verschiedener Ordnung</span>
 <span class="badge">Begleitender Forschungsbericht</span>
-<span class="badge">Build 2026-11-28 11:02 UTC</span>
-<span class="badge">Quelle-SHA 8bb3d519f9ddb84f…</span>
+<span class="badge">Build 2026-11-28 11:17 UTC</span>
+<span class="badge">Quelle-SHA 44a0095790c2a05a…</span>
 <h1 id="das-tpf-forschungstagebuch">🔭 Das TPF-Forschungstagebuch</h1>
 <blockquote>
 <p><strong>Ein Begleitbericht zu unserer Forschung</strong> — locker erzählt, wissenschaftlich sauber.
@@ -324,6 +324,15 @@ Zoomen — alles läuft lokal, es werden keine Daten gesendet.</p>
 <p><em>Beleg: <code>data/BTCUSDT_12h.npy</code> + <code>data/BTCUSDT_1d.npy</code> (M1-Quellen) → SMA200 + <code>zigzag_confirm</code>
 k3×σ_sel = 0,071839 (D-53) · 1.587 Zustände (hart gesampelt aus 6.744 12h-Bars) · 282 bestätigte Pivots ·
 Selbsttests 7/7 inkl. Kausalitäts-Stichprobe · I-7: deskriptiv, kein Claim.</em></p>
+<p><strong>Zwischenstand (28.11., natural-Arm komplett):</strong> Alle 27 natural-Instanzen gelaufen — <strong>0 INVALID</strong> in
+4.590 Calls, jede exakt am Budget (170 Blicke). Erster Blick, keine Auswertung: Ø Endkapital ~6.300 $,
+Spanne <strong>1.731–11.338 $</strong> (B&amp;H: 8.432 $ · Zufalls-Band 234–5.454 $). Einige Bots liegen dauerhaft über B&amp;H
+(F6, F7, F1, F2), andere darunter — und die <strong>Seed-Streuung innerhalb eines einzelnen Bots ist groß</strong>
+(F2: 9.525/7.914/3.934 · F4: 8.347/1.743/9.352). Zwei Verhaltenstypen zeichnen sich ab: <strong>dauerhaft
+gebunden</strong> (99–100 % Zeit im Markt, Kapital am Stichtag gebunden) vs. <strong>„aus und durch"</strong> (~30 % Zeit im
+Markt, komplett in Cash). Ø Zyklus-Gewinn je Bot: 7,6–28,4 % — deutlich über dem Gebühren-Boden. Der
+<strong>masked-Arm</strong> läuft; wenn der durch ist, kommt der Kreuzvergleich (Trainings-Vorwissen-Kontrolle) und
+dann das Audit. Zahlen bleiben Zahlen — Interpretation erst mit allen 54.</p>
 <hr />
 <h2 id="was-wir-bis-hier-gelernt-haben">Was wir bis hier gelernt haben</h2>
 <ol>

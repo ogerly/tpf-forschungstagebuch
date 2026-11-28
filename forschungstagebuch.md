@@ -323,6 +323,16 @@ Zoomen — alles läuft lokal, es werden keine Daten gesendet.
 k3×σ_sel = 0,071839 (D-53) · 1.587 Zustände (hart gesampelt aus 6.744 12h-Bars) · 282 bestätigte Pivots ·
 Selbsttests 7/7 inkl. Kausalitäts-Stichprobe · I-7: deskriptiv, kein Claim.*
 
+**Zwischenstand (28.11., natural-Arm komplett):** Alle 27 natural-Instanzen gelaufen — **0 INVALID** in
+4.590 Calls, jede exakt am Budget (170 Blicke). Erster Blick, keine Auswertung: Ø Endkapital ~6.300 $,
+Spanne **1.731–11.338 $** (B&H: 8.432 $ · Zufalls-Band 234–5.454 $). Einige Bots liegen dauerhaft über B&H
+(F6, F7, F1, F2), andere darunter — und die **Seed-Streuung innerhalb eines einzelnen Bots ist groß**
+(F2: 9.525/7.914/3.934 · F4: 8.347/1.743/9.352). Zwei Verhaltenstypen zeichnen sich ab: **dauerhaft
+gebunden** (99–100 % Zeit im Markt, Kapital am Stichtag gebunden) vs. **„aus und durch"** (~30 % Zeit im
+Markt, komplett in Cash). Ø Zyklus-Gewinn je Bot: 7,6–28,4 % — deutlich über dem Gebühren-Boden. Der
+**masked-Arm** läuft; wenn der durch ist, kommt der Kreuzvergleich (Trainings-Vorwissen-Kontrolle) und
+dann das Audit. Zahlen bleiben Zahlen — Interpretation erst mit allen 54.
+
 ---
 
 ## Was wir bis hier gelernt haben
