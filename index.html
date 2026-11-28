@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPF-Forschungstagebuch</title>
+<style>
+:root { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --mut:#8b949e;
+        --acc:#58a6ff; --gold:#d29922; --grn:#3fb950; --red:#f85149; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width:860px; margin:0 auto; padding:2.2rem 1.2rem 5rem; }
+h1 { font-size:2rem; line-height:1.25; }
+h2 { font-size:1.45rem; margin-top:2.8rem; padding-top:1.2rem;
+     border-top:1px solid #21262d; }
+h2,h3 { color:var(--acc); }
+a { color:var(--acc); }
+blockquote { margin:1.2rem 0; padding:.9rem 1.2rem; background:var(--card);
+             border-left:4px solid var(--gold); border-radius:0 8px 8px 0; }
+blockquote p { margin:.2rem 0; color:var(--ink); }
+code { background:#21262d; padding:.15em .4em; border-radius:6px; font-size:.9em; }
+li { margin:.35rem 0; }
+.badge { display:inline-block; background:var(--card); border:1px solid #21262d;
+         color:var(--mut); border-radius:999px; padding:.2rem .8rem;
+         font-size:.8rem; margin-right:.4rem; }
+.goal { background:linear-gradient(160deg,#12203a,#0d1117); border:1px solid #1f3a5f;
+        border-radius:12px; padding:1.2rem 1.4rem; margin:1.6rem 0; }
+.goal b { color:var(--gold); }
+footer { margin-top:3rem; padding-top:1.2rem; border-top:1px solid #21262d;
+         color:var(--mut); font-size:.85rem; }
+hr { border:0; border-top:1px solid #21262d; margin:2.5rem 0; }
+</style></head><body><main>
+<span class="badge">🔭 TPF — Tiefpassfilter verschiedener Ordnung</span>
+<span class="badge">Begleitender Forschungsbericht</span>
+<span class="badge">Build 2026-11-28 05:07 UTC</span>
+<span class="badge">Quelle-SHA 38e674397bb8dbd2…</span>
+<h1 id="das-tpf-forschungstagebuch">🔭 Das TPF-Forschungstagebuch</h1>
+<blockquote>
+<p><strong>Ein Begleitbericht zu unserer Forschung</strong> — locker erzählt, wissenschaftlich sauber.
+Alle Zahlen stammen unverfälscht aus unserem AAMS-Record (Langzeitgedächtnis, Diary, Whitepapers).
+Stand: <strong>27. November 2026</strong> · Seite generiert aus <code>site/forschungstagebuch.md</code></p>
+</blockquote>
+<h2 id="das-ziel-das-wir-nie-aus-den-augen-verlieren">Das Ziel, das wir nie aus den Augen verlieren</h2>
+<p>Wir bauen ein Werkzeug, das den Zustand eines Marktes <em>liest</em> — durch die Linse von gleitenden
+Durchschnitten, die wir als <strong>Tiefpassfilter verschiedener Ordnung</strong> verstehen — und dem Menschen
+sagt: <em>„So sieht die Lage aus, hier sind die Wahrscheinlichkeiten, du entscheidest."</em></p>
+<ul>
+<li><strong>Kein Signal-Bot.</strong> Kein „kauf jetzt!". Sondern: Restweg und Restdauer bis zum nächsten
+  Wendepunkt, als Verteilung — damit der Mensch seine eigene Risikodosis wählen kann.</li>
+<li><strong>Die drei Hausregeln</strong> (wer sie bricht, wird öffentlich reuevoll zurückgezogen):
+  1. <strong>Keine Zukunft im Rücksack</strong> — alles ist kausal; was das Modell bei <em>t</em> weiß, war bei <em>t</em> bekannt.
+  2. <strong>Nullen zählen doppelt</strong> — ein ehrliches „da ist nichts" ist mehr wert als ein schönes „da ist was".
+  3. <strong>Out-of-Sample nur einmal</strong> — die Zukunft ist ein Verbrauchsgut; danach: Live-Daten sammeln, warten.</li>
+</ul>
+<hr />
+<h2 id="kapitel-1-der-anfang-gestrichelte-linien-in-die-zukunft-78-november">Kapitel 1 — Der Anfang: „gestrichelte Linien in die Zukunft" <em>(7.–8. November)</em></h2>
+<p>Alles begann mit einer Bildidee: Ein Bitcoin-Chart, in dem jede Zeitebene ihre eigenen
+Extrem-Punkte-Vektoren trägt — Grün von Tief zu Hoch, Rot von Hoch zu Tief — und der jeweils letzte
+Vektor wird <strong>gestrichelt in die Zukunft</strong> verlängert. Wo sich die Strahlen kreuzen, spannen sich
+„Zangen" um die Zukunft. Klingt poetsisch? War es auch. Aber es war <em>konstruiert</em>: echte
+Binance-Daten, 13 Zeitebenen von 5 Minuten bis 120 Tagen, alles in einer einzigen HTML-Datei.</p>
+<p><strong>Was dabei rauskam:</strong> eine richtige App (v2), Default-Ansicht 30D, Korridore, Projektionsknoten,
+Trichter. <strong>Was wir nicht wussten:</strong> dass wir damit gerade erst das Mikroskop gebaut hatten und
+noch gar nicht wussten, <em>woauf</em> wir schauen sollten.</p>
+<h2 id="kapitel-2-das-swap-labor-lernt-demut-910-november">Kapitel 2 — Das Swap-Labor lernt Demut <em>(9.–10. November)</em></h2>
+<p>Parallel bauten wir einen Swap-Simulator (v5) mit einem Regelwerk aus zehn Regeln, die wir aus
+einem Erklärvideo über Chart-Lage destilliert hatten — „Feder spannt", „Durchbruch", „Fächer".
+Dann das große A/B: Regeln auf Zeitraum A fixieren, auf Zeitraum B gegeneben.</p>
+<p><strong>Ergebnis:</strong> Die simple Regel R0 („niemals mit Verlust verkaufen") hielt out-of-sample.
+Die zehn eleganten MA-Regeln — <strong>alle nicht</strong>. Lift zu klein, n zu klein, teils falsches Vorzeichen.</p>
+<blockquote>
+<p><em>Lektion 1: Eleganz ist keine Evidenz. Die Demut kam gratis dazu.</em></p>
+</blockquote>
+<h2 id="kapitel-3-die-wende-mas-als-tiefpassfilter-11-november">Kapitel 3 — Die Wende: MAs als Tiefpassfilter <em>(11. November)</em></h2>
+<p>Der Blickwandel, der alles prägte: Ein gleitender Durchschnitt ist ein <strong>Tiefpassfilter</strong> —
+er lässt nur das Langsame durch. Und ein Zustandsvektor aus Abständen, Verdichtung, Steigung und
+Beschleunigung über neun Zeitebenen ist vielleicht <em>lesbar</em>. Wir nannten den Strang <strong>TPF</strong>
+(„Tiefpassfilter verschiedener Ordnung"), froren die Ideen als Spezifikation (WH-001) und begannen
+mit dem Handwerk: <strong>M1</strong> — Datenprüfung. Neun Zeitebenen, 2017 bis heute, 35 Datenlücken — jede
+einzelne eine echte Binance-Marktunterbrechung, per API verifiziert. 100 % Cross-Check.</p>
+<p>Dann <strong>M2</strong>: die Trainingsmatrix. <strong>4.554.937 Zeilen × 388 Spalten, 7,07 GB</strong> — der gesamte
+Mehr-Zeitebenen-Zustand der BTC-Geschichte, kausal, ohne jeden Blick nach vorn.</p>
+<h2 id="kapitel-4-die-ersten-nullen-und-warum-sie-gold-sind-1112-november">Kapitel 4 — Die ersten Nullen (und warum sie Gold sind) <em>(11.–12. November)</em></h2>
+<p>Jetzt die große Neugier: Steckt ein Muster im Zustandsraum? Die Antworten kamen hart und ehrlich:</p>
+<ul>
+<li><strong>Kein Vorlauf:</strong> Die 1m-Ebene <em>führt</em> die 15m-Ebene nicht (nach Autokorrelations-Kontrolle).</li>
+<li><strong>Keine Verdichtung vor Bewegung</strong> — hinter den scheinbaren Signalen steckte Volatilitäts-Clustering.</li>
+<li><strong>Die „50/100-Nachzieh-Story"?</strong> Nicht bestätigt (Mehrfachtest-Bonferroni: p = 0,040 &gt; 0,0056).</li>
+<li>Ein externes Review (Claude) zerlegte unsere erste Labeling-Runde komplett — <strong>zu Recht.</strong>
+  Die Kern-Einsicht: Die AUC &gt; 0,5 misst sehr wahrscheinlich <strong>Volatilität, nicht Richtung.</strong><blockquote>
+<p><em>Lektion 2: Eine sauber dokumentierte Null rettet dich später vor drei Fehlinvestitionen.</em></p>
+</blockquote>
+</li>
+</ul>
+<h2 id="kapitel-5-die-kaskade-ein-schoner-traum-trifft-eine-null-1214-november">Kapitel 5 — Die Kaskade: ein schöner Traum trifft eine Null <em>(12.–14. November)</em></h2>
+<p>Der Vorschlag: Muster „kippen" in den feinen Zeitebenen und pflanzen sich nach oben fort —
+eine <strong>Kaskade</strong>. Wunderschön erklärt. Wir präregistrierten den ehrlichsten Test, den wir
+hatten: die <strong>mechanische Fortpflanzungs-Null</strong> (Block-Bootstrap + GARCH-Pfade). Ergebnis:
+Die reale Kaskade lag <em>in der Null-Bandbreite</em>. Die Struktur existierte — aber auch in
+Zufallskursen. Zusätzlich entlarvte die Kontrolle unseren „Lift 61" als <strong>Sperrzonen-Artefakt</strong>:
+Nach Korrektur: 1,02–1,09. Ouch. Und trotzdem: das Werkzeug (Dual-Null) war ab da unverzichtbar.</p>
+<h2 id="kapitel-6-der-mensch-als-messgerat-1416-november">Kapitel 6 — Der Mensch als Messgerät <em>(14.–16. November)</em></h2>
+<p>Idee des Nutzers: Markiere Wendepunkte <em>von Hand</em> auf nacktem Kurs (ohne MAs) — als einmalige
+Kalibrierung. Wir bauten das Werkzeug, der Nutzer markierte 32 Läufe auf zwei Zoomstufen.
+Das Resultat überraschte alle: Die <strong>menschliche Markierung lag in 10 von 10 Testzellen über
+der Null</strong> (Spitzenwert: 83 % Treffer vs. 18,7 % Zufall), Lift 11–14× auf 4h–12h.
+Das Kalibrierte: <strong>12h als Hauptskala</strong> (mit Gate: mindestens 150 unabhängige Läufe —
+gemessen: 207 ✓).</p>
+<blockquote>
+<p><em>Lektion 3: Das menschliche Auge ist ein verdächtig gutes Messgerät — wenn man ihm den
+richtigen Versuchsaufbau gibt.</em></p>
+</blockquote>
+<h2 id="kapitel-7-der-durchbruch-phase-d-1719-november">Kapitel 7 — DER DURCHBRUCH: Phase D <em>(17.–19. November)</em></h2>
+<p>Die Lauf-Achse: <em>Gegeben der Zustand — wie weit (Restweg) und wie lange (Restdauer) bis zum
+nächsten signifikanten Wendepunkt?</em> Als Verteilung, nicht als Punkt. Wir registrierten 30
+Zähl-Zellen (3 Schwellen × 2 Ziele × 5 Quantile), Grundlinie = kausale M0-Lesart, Null = Dual
+(Block + GARCH), bewertet mit Pinball-Loss.</p>
+<p><strong>In-Sample: empirisches p = 0,000 in allen vier Null-Zielen.</strong> Die Primärzelle (k3 × p50):
+Restweg +0,0265, Restdauer +2928 Minuten besser als die Grundlinie.
+Und dann der harte Teil: <strong>Out-of-Sample, genau ein Pass</strong> — vorzeichenstabil, aber gedämpft
+(Restweg +30,4 % des In-Sample-Werts, Restdauer +38,2 %).</p>
+<blockquote>
+<p><em>Lektion 4: Der Durchbruch war real — aber In-Sample überschätzt ~2,5–3×. Wir haben es
+so dokumentiert, weil es so ist.</em></p>
+</blockquote>
+<h2 id="kapitel-8-der-stresstest-eth-1922-november">Kapitel 8 — Der Stresstest: ETH <em>(19.–22. November)</em></h2>
+<p>Transfer auf ein zweites Asset (Nutzer-Entscheidung: ETHUSDT, volle Pipeline). Ergebnis in
+Kürze: In-Sample transferierte das Muster (6/6 Zellen), aber out-of-sample <strong>überlebte die
+Restweg-Vorhersage nicht</strong> (alle k negativ) — nur Restdauer kam schwach durch (~6,7 % des
+In-Sample-Werts). Der amp-Gain auf ETH: primär ein In-Sample-Artefakt der Volatilitätsdynamik.</p>
+<p>In denselben Tagen: <strong>drei externe Reviews</strong> eingearbeitet (D-41…D-49: kapazitätsgleiche
+Grundlinien, Purged-CV, TOST-Äquivalenz, Shadow-2027-Plan) und dann das Handwerkshighlight —
+<strong>FREEZE v1.0</strong>: 70 Artefakte signiert (<code>af72229d…</code>), 9,7 Millionen Kerzen zweifach gecrosscheckt
+(0 Fehler), Requirements eingefroren. Ab jetzt zitiert jedes Modell: <em>„trainiert auf Freeze v1.0."</em></p>
+<h2 id="kapitel-9-das-erste-modell-23-november">Kapitel 9 — Das erste Modell <em>(23. November)</em></h2>
+<p>Vorher noch Reparatur: Ein Audit fand, dass unsere Grundlinie <strong>leaky</strong> war (sie las die
+Endzeit der Pivots, ohne Bestätigungslogik). Wir bauten das <strong>kausale M0</strong> (Richtung erst ab
+Bestätigungszeit) — und der Kontrast <strong>hielt</strong>: 30/30 Zellen, p = 0,000 ×4. (Nebenbei ein
+kleiner Thriller: Ein Selbsttest-Modus hatte den kanonischen Report überschrieben — der
+<strong>Freeze-Wächter</strong> schlug sofort an. Helden des Alltags.) Das Lehrstück wurde umgeschrieben:
+Der Modell-Vorteil war vorher <em>unterschätzt</em> worden.</p>
+<p>Dann: <strong>m4-v1.0</strong>, das erste eingefrorene Modell des Projekts — HGBR-Quantile für Restweg und
+Restdauer (k3 × p50 × 12h), trainiert auf Freeze v1.0, portabel als ONNX. Und die erste
+öffentliche Präsenz: <strong>Hugging Face</strong> — Zustands-Explorer (Space), Trainingsdaten-Slice (Dataset),
+Modell-Repo.</p>
+<h2 id="kapitel-10-der-robo-trader-wettbewerb-2325-november">Kapitel 10 — Der Robo-Trader-Wettbewerb <em>(23.–25. November)</em></h2>
+<p>Die Frage des Nutzers: <em>Was wäre gewesen, wenn 1.000 $ — verteilt auf Maschinen mit unserem
+Modell — bis heute gehandelt hätten?</em> Also: ein Labor auf der BTC-Historie, Gebühren 0,4 %,
+Verlust-Verbot, Wiedereinstiegs-Deckel. Erstlauf v1: <strong>kein aktiver Roboter schlug DCA oder
+Buy&amp;Hold</strong> (Zufall starb an den Gebühren, −57 %). v3 („nur Modell"): alle neun Modell-Bots
+1,2×–1,67× — solide, aber eben nicht über Buy&amp;Hold (8,4×) und DCA (39,3×).
+v4 brachte den Befund <strong>D-1: der Deckel-Totblock</strong> — zu viele Regeln erdrückten die Bots
+(1 Trade, dann 7 Jahre Parken). Der Nutzer widerrief zwei Regel-Ideen mit einem starken Satz:
+<em>„Das ist eine Regel."</em> Damit war die Richtung klar: weniger Mechanik, mehr Verstehen.</p>
+<h2 id="kapitel-11-der-austausch-v5av5b-2526-november">Kapitel 11 — Der Austausch: v5a/v5b <em>(25.–26. November)</em></h2>
+<p><em>„Im Grunde müssen die Roboter sich austauschen können."</em> Also: ein sequenzielles Forum mit
+113 Entscheidungs-Momenten × 9 Bots = <strong>1.017 echte LLM-Calls</strong> (lokal, LM Studio, qwen3.8-27b).
+Nach Fehlversuchen (Reasoning-Tokens fraßen das Antwort-Budget; 30 % der Calls fielen auf den
+Boden) kam die Reparatur: max_tokens 16.384, bis zu 4 Retries, jedes Call auditiert.</p>
+<p>Das Ergebnis (v5b-FINAL) hatte es in sich: Der scheinbare Sieger war ein <strong>Artefakt</strong>
+(fehlgeschlagene Calls = stille HOLDs = versehentliches Buy&amp;Hold) — nach Reparatur
+<strong>Rollentausch</strong>, fünf von neun Bots <strong>bit-identisch</strong> (Herde!), Gewinner nicht robust.
+Drei Sessions brachen am Context-Limit — jedes Mal <em>nur</em> die Enddokumentation, nie Daten.
+(Unser Langzeitgedächtnis überlebte jede Session. Das ist übrigens genau sein Job.)</p>
+<h2 id="kapitel-12-v5c-der-saubere-test-2627-november">Kapitel 12 — v5c: der saubere Test <em>(26.–27. November)</em></h2>
+<p>Präregistriert und gezählt: <strong>OPEN</strong> (mit Forum) vs. <strong>BLIND</strong> (ohne), neuer Score
+(S1 = realisierter Netto-Gewinn primär, S2 = Finalposition nur als Tie-Breaker, S3 = Endwert
+nur Referenz), <strong>kein stiller Fallback</strong> (gescheiterter Call = INVALID, geloggt, nie HOLD).</p>
+<p><strong>Das Fazit in zwei Sätzen:</strong>
+1. <strong>Das LLM entscheidet besser als Schwellen-Regeln: 9 von 9</strong> — jeder BLIND-Bot schlug
+   seinen mechanischen Zwilling (+19 % bis +68 %).
+2. <strong>Aber der Austausch macht die Bots nicht klüger — er macht sie gleich.</strong> Mit Forum:
+   3 Ergebnis-Pfade. Ohne: 6. Der beste BLIND-Bot verlor im Forum seinen Vorsprung
+   (−570 $ realisiert). Herden-Verhalten ist ab jetzt ein <strong>gemessener Effekt</strong>, kein Verdacht.</p>
+<p>Damit ist die Kernfrage des Wettbewerbs (P-3: <em>„Schlägt der Austausch die Mechanik?"</em>)
+sauber beantwortet: <strong>als Trainings-Zieltafel taugt der Gewinner-Wettbewerb nicht — kein
+stabiler Gewinner.</strong> Als <em>Instrumenten</em>-Befund ist er Gold wert.</p>
+<h2 id="kapitel-13-live-das-modell-wird-taglich-gefragt-27-november">Kapitel 13 — Live: das Modell wird täglich gefragt <em>(27. November)</em></h2>
+<p>Der Shadow-Run (seit 22.11. sammeln wir täglich BTC/ETH/XRP-Kerzen für das OOS 2027)
+bekam seinen zweiten Stock: <strong>Shadow-Predictions</strong>. Das gefrorene m4-v1.0 wird jetzt <strong>täglich
+befragt</strong> — Restweg, Restdauer, Bein — auf wachsenden Daten, mit einem Paritäts-Selbsttest, der
+jeden Lauf gegen die kanonischen Matrizen rechnet (<strong>bit-exakt</strong>). Registrierte Auswertungstermine:
+<strong>31.3.2027 · 30.6.2027 · 30.9.2027 · 31.12.2027</strong> — kein Retraining davor. Die Zukunft wird
+nicht angeguckt, sie wird <em>getimet</em>.</p>
+<h2 id="kapitel-14-die-herde-fragt-die-pioniere-27-november">Kapitel 14 — Die Herde fragt die Pioniere <em>(27. November)</em></h2>
+<p>Der Nutzer drehte den Spiegel: Er formulierte einen Brief an <strong>fünf Frontier-Modelle</strong> (Claude,
+Gemini, ChatGPT, Grok, Mistral) — komplette Faktenlage, keine Schönfärberei, und seine Philosophie:
+<em>„Die Gleichheit ist für mich das selbe wie mit den Durchschnitten"</em> — das Forum als zehnter MA,
+ein Tiefpass über Meinungen. Pioniere als herde-zuwideres Grenztesten; die Herde beobachtet sie,
+übernimmt Erfolge und bleibt bei Misserfolg einig.</p>
+<p>Fünf Antworten kamen zurück, plus eine Meta-Synthese (Claude über alle fünf). Was dann geschah,
+war die beste Demut-Übung seit Kapitel 2: <strong>Wir prüften jede Antwort Punkt für Punkt — und die
+Meta ebenfalls.</strong> Vier Stellen der Meta hielten der Prüfung nicht stand (eine „Schätzung", die aus
+den publizierten Zahlen nicht ableitbar war; zwei Design-Kritiken mit schiefem Grund; eine
+überzeichnete Konsens-Zeile). Die Konsens-Liste selbst hielt — und die war härter als alles,
+was wir über uns geschrieben hatten:</p>
+<ul>
+<li><strong>Der härteste Einwand steht in allen fünf Antworten:</strong> Wir haben vermutlich den <strong>Modus eines
+  einzigen 27B-Modells</strong> gemessen — auf vorverdichtetem Input (nur die 12h-Lesart), ohne
+  Erfolgs-Rückmeldung. Keine Markt-Herde. C-2 bleibt ein gemessener Effekt, aber jetzt gescopet.</li>
+<li><strong>Pionier-Score nur aus BLIND-Läufen</strong> (5/5) · <strong>P-3 ist tot</strong> (5/5) · <strong>D-38 replizieren</strong> (4/5).</li>
+<li>Und die schönste Verschärfung unserer eigenen These: <strong>Das Forum erzeugt einen Modus, keinen
+  Mittelwert.</strong> Ein Mittelwert verwässert Minderheiten-Wissen — ein Modus löscht es. Die
+  MA-Analogie des Nutzers überlebt präzisiert: <em>Austausch verwandelt eine Verteilung in einen Punkt.</em></li>
+</ul>
+<p>Die Ironie nicht unerwähnt: Wir fragten andere Modelle nach unserer Herde — und die Antworten
+bildeten selbst eine Herde. Aber fünf unabhängig trainierte Modelle, die konvergieren, sind etwas
+anderes als neun Bots mit denselben Gewichten. Diese Konvergenz zählt als Evidenz.</p>
+<h2 id="kapitel-15-es-ist-noch-kein-boden-27-november">Kapitel 15 — „Es ist noch kein Boden" <em>(27. November)</em></h2>
+<p>Dann drehte der Nutzer das Teleskop vom Agent-Layer zurück aufs Ziel. Sein Einwand: Das menschliche
+Auge sieht den <strong>ganzen Chart</strong> — die alten Spitzen, die Tiefe gegenüber der Geschichte (<em>„60k ist
+immer noch mächtig, aber es war doppelt so hoch"</em>). Genau das können unsere 391 Features nicht:
+die SMA200 auf 1d reicht 200 Tage zurück, nicht zwei Jahre. <strong>Eine echte Feature-Lücke</strong> — die
+Allzeithoch-Distanz wanderte auf die Kandidatenliste (Zyklus-Position als kausales Merkmal).</p>
+<p>Dazu die Zwei-Spiele-Unterscheidung, die jetzt unser Kompass ist: Das <strong>Geduldsspiel</strong> (investieren,
+„erst wieder ansehen wenn 100k") gewannen in unseren eigenen Daten immer die Baselines — kein
+Robotter kam darüber. Das <strong>Schwankungsspiel</strong> (Zwischenschwankungen mitnehmen) ist das eigentliche
+Feld des Modells: <em>„Es ist noch kein Boden"</em> — die Lesart, wie weit und wie lange es bis zur
+echten Wende noch ist. <strong>Der exakte Boden ist nicht das Ziel</strong> — die richtigen Stellen: kurz davor,
+an der Spitze, kurz danach.</p>
+<p>Und dann der PIVOT. Aus der Antwortrunde war ein Regel-Audit geworden (27 Regeln, jede einzeln
+diskutiert) — und der Nutzer zog durch:</p>
+<p><em>„Die Maschine entscheidet. Die Persönlichkeit macht sich dadurch bemerkbar. Der Mensch prüft nur
+die Ergebnisse und wird erkennen, wenn der Richtige den besten Weg hat. Keine Regeln mehr."</em></p>
+<p>Gestrichen: die verordneten Persönlichkeiten (Schwellen), das vorgeschriebene Antwortformat, die
+Rollen, die Treffer-Fenster. Behalten — per Nutzer-Override: das <strong>Verlust-Verbot als oberste
+Regel</strong> (<em>„nie bei Verlust verkaufen / parken. Ein deutlicher Gewinn muss vorhanden sein"</em> — kein
+Hebel, kein Hochrisiko). Kein Turnier mehr: <em>„Wir schauen, wer am Ende einfach das meiste Kapital
+hat — wo die Gains und Margen am besten sind."</em> Damit ist <strong>P-3 endgültig beendet</strong> — kein
+Gewinner-Trainings-Target, nie wieder.</p>
+<p>Was bleibt, ist <strong>v6-FREI</strong>: neun freie Bots mit einem <strong>persönlichen Tagebuch</strong> — jede eigene
+Entscheidung, jeder eigene Ausgang wird gespeichert. Persönlichkeit emergiert aus der eigenen
+Historie statt verordnet zu werden; und zum ersten Mal lernen die Bots aus ihrem eigenen Erfolg
+und Misserfolg — genau die Lücke, die die Antwortrunde in unserem v5c-Design nachgewiesen hatte.
+Dazu eine Langfrist-Sicht (Allzeithoch-Distanz, Drawdown, Monatsblick) und eine maskierte
+Kontroll-Bedingung — denn qwen kennt die BTC-Geschichte aus seinem Training. Der Orchestrator
+läuft (neue Session, hintergrund); die freien Bots starten, sobald die vier letzten Design-Entscheidungen
+gefallen sind.</p>
+<h2 id="kapitel-16-der-explorer-zeigt-jetzt-die-lesart-27-november-kurz-notiert-gro-kommt-spater">Kapitel 16 — Der Explorer zeigt jetzt die Lesart <em>(27. November — kurz notiert; groß kommt später)</em></h2>
+<p>Der Zustands-Explorer (unser einziges Nutzer-Gesicht) bekam sein Kernstück: ein <strong>Lesart-Panel</strong> —
+Restweg/Restdauer (k3×p50, m4-v1.0) an <strong>4.974 historischen Stellen</strong> (in-sample, gelabelt als
+Kalibrierung) plus die wachsenden <strong>Shadow-Predictions</strong> (live). Und mittendrin ein absichtliches
+Loch: das <strong>OOS-Schonfenster 2025–2026</strong> — hier fragen wir nicht (D-21). Sichtbar ist das Loch,
+nicht versteckt.</p>
+<p>Dazu: der <strong>Langfrist-Blick</strong> (ganze Geschichte im Log-Maßstab, Allzeithoch-Distanz, Drawdown —
+die „erster Blick"-Sicht des Nutzers: <em>„60k ist mächtig, aber es war doppelt so hoch"</em>) und der
+Ehrlichkeits-Layer (Zwei-Spiele, D-38-Scoping, I-7). Die Lesart lautet ab jetzt lesbar:
+<em>„Im Zustand bei t erwartet das Modell x % weiteren Weg und y Restdauer — die Grenze der Ehrlichkeit
+steht daneben."</em> Das Bot-Tagebuch (v6-FREI) folgt, wenn die freien Bots gelaufen sind.</p>
+<hr />
+<h2 id="kapitel-17-v6-frei-die-maschinen-entscheiden-2728-november">Kapitel 17 — v6-FREI: Die Maschinen entscheiden <em>(27.–28. November)</em></h2>
+<p>Nach v5c war klar: <strong>Foren homogenisieren.</strong> Also haben wir für die nächste Runde das Gegenteil gebaut —
+das Tagebuch versprach es schon: <strong>v6-FREI.</strong> Neun Bots (F1–F9), <strong>identisches Setup</strong> — keine verordneten
+Persönlichkeiten, keine Schwellen, keine Rollen, <strong>kein Forum</strong>. Jeder Bot ist isoliert. Was ihn unterscheiden
+soll, entsteht nur aus zwei Dingen: seinem <strong>Tagebuch</strong> (eigene Entscheidungen + von der Engine kausal
+ergänzte Ausgänge + eine kurze Selbstreflexion, die er je Entscheidung selbst schreibt) und seinem <strong>Seed</strong>.
+Die Nutzervorgabe bleibt die oberste Regel: <strong>Nie mit Verlust verkaufen.</strong> Alles andere darf der Bot selbst
+entscheiden — auch <em>wann er wieder hinsieht</em> (kein fester Takt mehr; er nennt je Antwort sein
+<code>next_check_hours</code>, die Engine klemmt das auf 1–720 Stunden). Call-Budget: <strong>170 Blicke</strong> je Instanz
+(1,5 × die 113 v5c-Momente) — ist es leer, wird der Bot eingefroren, mit Position zum Stichtag bewertet.</p>
+<p>Neu ist auch der Input: neben der gewohnten 12h-Lesart (Restweg/Restdauer) bekommt jeder Bot die
+<strong>Langfrist-Sicht</strong> — Allzeithoch-Distanz, 365-Tage-Drawdown, 30-/7-Tage-Änderung, Lage im 30-Tage-Feld.
+Das ist die Zahl zur Nutzer-Einsicht <em>„60k ist mächtig, aber es war doppelt so hoch."</em> Und weil qwen die
+BTC-Historie aus dem Training kennt, laufen zwei Arme parallel: <strong>natural</strong> (Datum + absolute Preise) und
+<strong>masked</strong> (ohne Datum, ohne Preis-Achse — nur relative Werte; ein Selbsttest erzwingt das). Differiert das
+Verhalten zwischen den Armen, wissen wir, wie viel „Wissen" nur Trainings-Erinnerung ist.</p>
+<p><strong>Was bei v5 rauskam — die Bilanz, die v6 nötig machte:</strong> v5b lieferte den verrückten Befund (fünf von neun
+Bots bit-identisch, der „Sieger" ein Repair-Artefakt), v5c den sauberen: <strong>Das LLM schlägt Mechanik 9/9</strong>
+(+19 bis +68 % gegenüber den Regel-Zwillingen), <strong>aber der Austausch macht die Bots nicht klüger — er macht
+sie gleich</strong> (3 Ergebnis-Pfade mit Forum vs. 6 ohne; der beste BLIND-Bot verlor im Forum −570 $). Damit war
+P-3 („der Gewinner definiert das Trainings-Ziel") endgültig beendet — kein Turnier mehr, nur noch ein Audit:
+<em>„Wir schauen, wer am Ende einfach das meiste Kapital hat."</em></p>
+<p><strong>Das Tagebuch wirkt:</strong> Leser Lars Corsmeyer stellte die erste externe Rückfrage (<em>„Liefen die fünf
+bit-identischen Bots mit oder ohne Forum?"</em> — Antwort: mit, v5b/v5c-OPEN; die forum-freie Kontrolle war
+BLIND mit 6 Pfaden) und schlug drei Interventions-Arme vor — falschen Konsens einspielen, Sprecher-Reihenfolge
+permutieren (unsere Reihenfolge war fixiert — berechtigter Einwand!), ein Modell aus einer anderen Familie
+ins Forum setzen. Genau die Kausal-Tests, die uns noch fehlen. Registriert, warten auf GO.</p>
+<p><strong>Erster Blick in den laufenden Versuch</strong> <em>(Stand 28.11., 19/54 Instanzen, 0 INVALID — Zwischenstand, keine
+Auswertung)</em>: alle fertigen Bots nutzen ihr Budget bis zum letzten Call (ø Wiedersehen alle 87–154 Stunden —
+170 Blicke decken nur ~3 Jahre des 8,6-Jahres-Fensters ab, dann frieren sie ein). Endkapital-Spanne bisher
+1.731–11.338 $ (Ø 6.194 $; B&amp;H: 8.417 $), 16/19 mit gebundenem Kapital am Stichtag, 3/19 vollständig in Cash.
+Und die Seed-Streuung innerhalb eines einzelnen Bots ist groß (F4: 8.347 $ vs. 1.743 $). Genau das ist die
+Frage F1: <strong>Entsteht ohne verordnete Persönlichkeit überhaupt unterscheidbare, stabile Handschrift — oder nur
+Seed-Rauschen?</strong> Die Vollmatrix (54 Instanzen: 9 Bots × 3 Seeds × 2 Arme) läuft; danach erst das Audit.</p>
+<hr />
+<h2 id="was-wir-bis-hier-gelernt-haben">Was wir bis hier gelernt haben</h2>
+<ol>
+<li><strong>Der MA-Zustand allein ist kein Handels-Edge</strong> — drei unabhängige Messungen, ein Urteil.</li>
+<li><strong>Aber die Lauf-Achse trägt:</strong> Restweg/Restdauer sind vorhersagbar — in-sample stark,
+   out-of-sample gedämpft (2,5–3× Überschätzung ist der Preis der Ehrlichkeit).</li>
+<li><strong>Volatilität ≠ Richtung</strong> — die meisten „Signale" waren Volatilitäts-Signaturen.</li>
+<li><strong>Der Mensch kalibriert hervorragend</strong> (83 % vs. 19 %) — wenn der Versuchsaufbau stimmt.</li>
+<li><strong>Foren homogenisieren</strong> — Austausch ohne Blinding erzeugt Einheit, nicht Klugheit. Und der
+   Modus ist strenger als der Mittelwert: er löscht Minderheiten-Wissen.</li>
+<li><strong>Freeze + Wächter + Audit &gt; Vertrauen in gutes Wollen.</strong></li>
+<li><strong>Wir suchten die Herde und fanden uns selbst</strong> — sechs Frontier-Stimmen einig: gemessen wurde
+   der Modus unseres eigenen Modells. Und: Bots ohne Gedächtnis haben keine Persönlichkeit,
+   nur Sampling-Rauschen.</li>
+</ol>
+<h2 id="wo-wir-stehen-und-wie-es-weitergeht">Wo wir stehen — und wie es weitergeht</h2>
+<p><strong>Jetzt:</strong> Shadow-Kette läuft täglich (02:10 Uhr, Kette: sammeln → vorhersagen), das Modell
+m4-v1.0 ist öffentlich auf Hugging Face, der Bestand wächst: Trainingsdaten für 2027. Der Orchestrator für
+<strong>v6-FREI</strong> ist gebaut und verifiziert (21/21 Selbsttests) — die <strong>54 Läufe</strong> (9 Bots × 3 Seeds × 2 Arme)
+laufen im Hintergrund; das Audit kommt, wenn alle durch sind.</p>
+<p><strong>Demnächst (registriert):</strong> <strong>v6-Audit</strong> (F1–F5: Emergenz, Lernkurve, Einstiegs-Wählerischeit,
+Gewinnschwellen, ehrlicher Baseline-Vergleich) + Bot-Tagebuch-Viewer (EX-6) · Forum-Manipulations-Arme
+(falscher Konsens einspielen · Sprecher-Reihenfolge permutieren · zweite Modellfamilie — Leser-Vorschlag,
+registriert, warten auf GO) · Volumen-Features (O3), Makro-Block (D-48/49),
+LightGBM als Zweitfamilie + ETH-Erstmodell (eigenes Gate), Lehrschicht L-8 (aus den Call-Audits),
+v1.1-Freeze mit Known-Issues F-018-1/F-023 behoben, XRP-Klines-Backfill.</p>
+<p><strong>Der Ehrlichkeits-Fußabdruck</strong> (was wir zurückgezogen haben): „1m führt 15m", „Verdichtung vor
+Bewegung", „50/100 bestätigt", U-3-Bruchrate, Kaskaden-Sichtbarkeit, D-38-„Kalibrierung hält"
+(→ <em>konsistent</em>), der v5b-Erstsieger, <strong>die „Pionier"-Lesart von D-38</strong> (die 83 % waren
+Rückwärts-Kalibrierung auf sichtbarem Chart — ein echtes, aber zurückwärtsgewandtes Messergebnis).
+Jede einzelne war richtig wichtig.</p>
+<blockquote>
+<p><strong>I-7 / Disclaimer:</strong> Alles hier ist deskriptive Forschung an einer Stichprobe (BTC-Historie).
+Kein Anlagerat, kein Handelssignal, keine Gewinnversprechen. Der echte Test läuft —
+getimed, nicht geguckt — im Live-Shadow-2027.</p>
+</blockquote>
+<p><em>Quellen: AAMS-Record (LTM #1–97, Diary, WH-001 v1.20, WH-003 mit E-15…E-18, WP-INDEX; Agent-Brief-Runde:
+WP-031/032 + <code>docs/external/2026-11-27-Agenten-Brief-antworten.md</code>; Explorer v3: WP-034; v6-FREI: WP-033) ·
+Freeze v1.0 <code>af72229d…</code> ·
+Modell m4-v1.0 · Letzter Eintrag: 2026-11-28.</em></p>
+<footer>I-7: deskriptive Forschung an einer Stichprobe — kein Anlagerat, kein Handelssignal.
+Quelle: AAMS-Record (LTM #1–96 · Diary · WH-001 v1.20 · WH-003 E-15…E-18 · WP-INDEX) · Freeze v1.0 <code>af72229d…</code>
+· Modell m4-v1.0 · <a href="https://github.com/ogerly/tpf-forschungstagebuch">GitHub-Spiegel</a> ·
+<a href="https://huggingface.co/ogerl/tpf-zustands-explorer">Zustands-Explorer</a> ·
+<a href="https://huggingface.co/datasets/ogerl/tpf-trainingsdaten-v1">Trainingsdaten</a> ·
+<a href="https://huggingface.co/ogerl/tpf-erstmodell-v1">Erstmodell</a></footer>
+</main></body></html>
