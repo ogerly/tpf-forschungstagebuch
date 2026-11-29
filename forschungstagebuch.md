@@ -333,6 +333,40 @@ Markt, komplett in Cash). Ø Zyklus-Gewinn je Bot: 7,6–28,4 % — deutlich üb
 **masked-Arm** läuft; wenn der durch ist, kommt der Kreuzvergleich (Trainings-Vorwissen-Kontrolle) und
 dann das Audit. Zahlen bleiben Zahlen — Interpretation erst mit allen 54.
 
+## Kapitel 18 — Das Ergebnis: v6-FREI *(29. November)*
+
+Die 54 Läufe sind durch: 9 freie Bots × 3 Seeds × 2 Arme, **9.180 Calls, 3 INVALID (0,03 %)** — die
+sauberste Messung der ganzen Robo-Reihe (128.781 s Rechenzeit, jede Antwort auditiert).
+
+**Was die Messung sagt (F1–F5, deskriptiv):**
+
+- **Baselines (F5):** Kein Bot-Ø schlägt DCA (13.166 $, mit Zufuhr) oder B&H (8.432 $) — 5/27 natural und
+  6/27 masked liegen über B&H. **Aber:** alle 54 über dem Zufalls-Minimum, 43/54 über dem Zufalls-Maximum
+  (234–5.454 $). Die LLM-Lesart ist kein Rauschen — sie schlägt Zufall klar, nur nicht Buy-and-Hold.
+- **Das Budget ist die dominante Achse:** alle 54 frieren nach 170 Blicken ein (ø Wiedersehen alle 122 h) —
+  sie decken nur **1,5–3,0 Jahre** des 8,6-Jahres-Fensters ab. Der Stichtags-Vergleich misst also
+  Freeze-Positionen × Fensterende-Kurs; jeder B&H-Vergleich ist so zu lesen.
+- **Die Maskierungs-Kontrolle greift:** **8 von 9 Bots sind besser im masked-Arm** — ohne Datum und ohne
+  Kurs-Niveau (explorativer Vorzeichen-Test p ≈ 0,04; Ø +1.324 $; nur F7 dreht negativ). Das Trainings-
+  Vorwissen über die BTC-Historie bremst eher, als dass es hilft. Die Lesart allein trägt.
+- **F1 negativ, ehrlich:** die Seed-Streuung frisst die Bot-Unterschiede (Within-CV 0,33/0,16 > Between-CV
+  0,23/0,07). Ohne verordnete Persönlichkeiten entstehen **keine seed-stabilen Handschriften** — und der
+  Bot-Rang kippt zwischen den Armen (F7 1.→9., F5 7.→1., F3 8.→3.). Der masked-Arm halbiert die Streue.
+- **F2 gemischt:** 38/54 Instanzen verbessern sich über die Lernkurve (erster vs. letzter Drittel ihrer
+  Zyklen), 9 verschlechtern sich — Hinweise auf Gedächtnis-Nutzung, keine Eindeutigkeit bei kleinen n.
+- **F3/F4:** Einstiege Median 4 in 8,6 Jahren (sehr wählerisch), Geduld-Anteil 96 % aller Entscheidungen,
+  deklarierte Gewinnschwellen Median 5 % — realisiert wird im Durchschnitt deutlich darüber (Ø Zyklen
+  7,6–28,4 %). Die Bots halten ihre eigene Linie freiwillig ein.
+
+**Was das für die Geschichte heißt:** Die Maschinen entscheiden lassen war das Experiment — und die
+Maschinen haben uns zweimal korrigiert: (1) ohne den Datum-Anker handeln sie besser — Trainings-Vorwissen
+ist kein Freund; (2) freie Persönlichkeiten emergieren nicht stabil — die „Persönlichkeit" der v5c-Runden
+war verordnet, in v6 ist sie Seed-Rauschen. Genau so war das Experiment gebaut: falsifizierbar, und es hat
+geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zahlen kommen.
+
+*I-7: Labor-/Deskriptions-Ebene. Kein OOS-Claim, kein Handelssignal. Der echte Test läuft 2027 (E1–E4).*
+*Voll-Audit: `out/robo/v6_frei/audit_g4.{json,md}` · 54 Bot-Tagebücher in den `run.json`.*
+
 ---
 
 ## Was wir bis hier gelernt haben

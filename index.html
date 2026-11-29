@@ -50,8 +50,8 @@ hr { border:0; border-top:1px solid #21262d; margin:2.5rem 0; }
 </style></head><body><main>
 <span class="badge">🔭 TPF — Tiefpassfilter verschiedener Ordnung</span>
 <span class="badge">Begleitender Forschungsbericht</span>
-<span class="badge">Build 2026-11-28 17:25 UTC</span>
-<span class="badge">Quelle-SHA ef754f19243eff73…</span>
+<span class="badge">Build 2026-11-29 04:19 UTC</span>
+<span class="badge">Quelle-SHA 51a4e8162724a4c9…</span>
 <h1 id="das-tpf-forschungstagebuch">🔭 Das TPF-Forschungstagebuch</h1>
 <blockquote>
 <p><strong>Ein Begleitbericht zu unserer Forschung</strong> — locker erzählt, wissenschaftlich sauber.
@@ -333,6 +333,36 @@ gebunden</strong> (99–100 % Zeit im Markt, Kapital am Stichtag gebunden) vs. <
 Markt, komplett in Cash). Ø Zyklus-Gewinn je Bot: 7,6–28,4 % — deutlich über dem Gebühren-Boden. Der
 <strong>masked-Arm</strong> läuft; wenn der durch ist, kommt der Kreuzvergleich (Trainings-Vorwissen-Kontrolle) und
 dann das Audit. Zahlen bleiben Zahlen — Interpretation erst mit allen 54.</p>
+<h2 id="kapitel-18-das-ergebnis-v6-frei-29-november">Kapitel 18 — Das Ergebnis: v6-FREI <em>(29. November)</em></h2>
+<p>Die 54 Läufe sind durch: 9 freie Bots × 3 Seeds × 2 Arme, <strong>9.180 Calls, 3 INVALID (0,03 %)</strong> — die
+sauberste Messung der ganzen Robo-Reihe (128.781 s Rechenzeit, jede Antwort auditiert).</p>
+<p><strong>Was die Messung sagt (F1–F5, deskriptiv):</strong></p>
+<ul>
+<li><strong>Baselines (F5):</strong> Kein Bot-Ø schlägt DCA (13.166 $, mit Zufuhr) oder B&amp;H (8.432 $) — 5/27 natural und
+  6/27 masked liegen über B&amp;H. <strong>Aber:</strong> alle 54 über dem Zufalls-Minimum, 43/54 über dem Zufalls-Maximum
+  (234–5.454 $). Die LLM-Lesart ist kein Rauschen — sie schlägt Zufall klar, nur nicht Buy-and-Hold.</li>
+<li><strong>Das Budget ist die dominante Achse:</strong> alle 54 frieren nach 170 Blicken ein (ø Wiedersehen alle 122 h) —
+  sie decken nur <strong>1,5–3,0 Jahre</strong> des 8,6-Jahres-Fensters ab. Der Stichtags-Vergleich misst also
+  Freeze-Positionen × Fensterende-Kurs; jeder B&amp;H-Vergleich ist so zu lesen.</li>
+<li><strong>Die Maskierungs-Kontrolle greift:</strong> <strong>8 von 9 Bots sind besser im masked-Arm</strong> — ohne Datum und ohne
+  Kurs-Niveau (explorativer Vorzeichen-Test p ≈ 0,04; Ø +1.324 $; nur F7 dreht negativ). Das Trainings-
+  Vorwissen über die BTC-Historie bremst eher, als dass es hilft. Die Lesart allein trägt.</li>
+<li><strong>F1 negativ, ehrlich:</strong> die Seed-Streuung frisst die Bot-Unterschiede (Within-CV 0,33/0,16 &gt; Between-CV
+  0,23/0,07). Ohne verordnete Persönlichkeiten entstehen <strong>keine seed-stabilen Handschriften</strong> — und der
+  Bot-Rang kippt zwischen den Armen (F7 1.→9., F5 7.→1., F3 8.→3.). Der masked-Arm halbiert die Streue.</li>
+<li><strong>F2 gemischt:</strong> 38/54 Instanzen verbessern sich über die Lernkurve (erster vs. letzter Drittel ihrer
+  Zyklen), 9 verschlechtern sich — Hinweise auf Gedächtnis-Nutzung, keine Eindeutigkeit bei kleinen n.</li>
+<li><strong>F3/F4:</strong> Einstiege Median 4 in 8,6 Jahren (sehr wählerisch), Geduld-Anteil 96 % aller Entscheidungen,
+  deklarierte Gewinnschwellen Median 5 % — realisiert wird im Durchschnitt deutlich darüber (Ø Zyklen
+  7,6–28,4 %). Die Bots halten ihre eigene Linie freiwillig ein.</li>
+</ul>
+<p><strong>Was das für die Geschichte heißt:</strong> Die Maschinen entscheiden lassen war das Experiment — und die
+Maschinen haben uns zweimal korrigiert: (1) ohne den Datum-Anker handeln sie besser — Trainings-Vorwissen
+ist kein Freund; (2) freie Persönlichkeiten emergieren nicht stabil — die „Persönlichkeit" der v5c-Runden
+war verordnet, in v6 ist sie Seed-Rauschen. Genau so war das Experiment gebaut: falsifizierbar, und es hat
+geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zahlen kommen.</p>
+<p><em>I-7: Labor-/Deskriptions-Ebene. Kein OOS-Claim, kein Handelssignal. Der echte Test läuft 2027 (E1–E4).</em>
+<em>Voll-Audit: <code>out/robo/v6_frei/audit_g4.{json,md}</code> · 54 Bot-Tagebücher in den <code>run.json</code>.</em></p>
 <hr />
 <h2 id="was-wir-bis-hier-gelernt-haben">Was wir bis hier gelernt haben</h2>
 <ol>
