@@ -296,6 +296,11 @@ Quelle: AAMS-Record (LTM #1–96 · Diary · WH-001 v1.20 · WH-003 E-15…E-18 
 <a href="https://huggingface.co/ogerl/tpf-erstmodell-v1">Erstmodell</a></footer>
 </main>{scene_scripts}</body></html>"""
 
+    # D-J9-UX: externe Links in neuem Tab (im Space-Frame fühlt sich Navigation sonst "tot" an)
+    import re as _re
+    html = _re.sub(r'<a href="(https?://[^"]+)"',
+                   r'<a href="\1" target="_blank" rel="noopener">', html)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
     (OUT_DIR / "README.md").write_text(
