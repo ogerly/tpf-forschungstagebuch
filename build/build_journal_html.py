@@ -291,7 +291,7 @@ def main() -> int:
 <footer>I-7: deskriptive Forschung an einer Stichprobe — kein Anlagerat, kein Handelssignal.
 Quelle: AAMS-Record (LTM #1–96 · Diary · WH-001 v1.20 · WH-003 E-15…E-18 · WP-INDEX) · Freeze v1.0 <code>af72229d…</code>
 · Modell m4-v1.0 · <a href="https://github.com/ogerly/tpf-forschungstagebuch">GitHub-Spiegel</a> ·
-<a href="https://huggingface.co/ogerl/tpf-zustands-explorer">Zustands-Explorer</a> ·
+<a href="https://huggingface.co/spaces/ogerl/tpf-zustands-explorer">Zustands-Explorer</a> ·
 <a href="https://huggingface.co/datasets/ogerl/tpf-trainingsdaten-v1">Trainingsdaten</a> ·
 <a href="https://huggingface.co/ogerl/tpf-erstmodell-v1">Erstmodell</a></footer>
 </main>{scene_scripts}</body></html>"""
