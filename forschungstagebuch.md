@@ -294,9 +294,16 @@ uns: Seine −10/−1-%-Werte sind Kreuzvalidierung (innerhalb 2018–2024), kei
 Antwort hatte daraus mehr abgeleitet, als sie hergeben. Wir haben die Unterlagen korrigiert (Record,
 nicht schönreden) und gleich das schmerzhafte Eingeständnis dazugelegt: Drei der registrierten Prüfungen —
 Purged-CV mit Embargo (D-43), Lernkurve (D-41a), TOST-Äquivalenz (D-44a) — waren bis dahin **nicht gelaufen**.
-Sie laufen jetzt. Und seine Macht-Frage — was kann der Shadow-Run bis März 2027 überhaupt entscheiden, bei
-nur ~7 neuen Beinen bis dahin? — ist als vorab registrierter Test (T-Ext-R2) angenommen: Er arbeitet sie
-aus, ohne unsere Shadow-Daten anzufassen.
+Sie laufen jetzt. Und die Nachhol-Prüfung ist durch (29.11.): **Er hatte recht.** Unter der registrierten
+Purged-CV (K = 5 zeitliche Folds, Bein-Purge, 15-Tage-Embargo, volle Selektionsmatrix) **dreht der Kontrast** —
+Restweg −11,0 % / Restdauer −32,0 % gegen die 4-Größen-Grundlinie (nur der jüngste Fold schwach positiv),
+gegenüber +67/+62 % In-Sample. Der Shift-Test legt den Mechanismus frei: Auch zeitlich VERSCHOBENE Features
+schlagen die Grundlinie noch um +9 % (Median) — der 391-Feature-Rumpf gewinnt allein durch Kapazität; der
+echte Alignment-Gewinn liegt darüber nur bei der Restdauer (p_emp 0,25 bei 20 Ziehungen — *eine Spur, kein
+Beleg*: Rolfs eigene Sprache). Der 30/30-In-Sample-Befund war damit ein In-Sample-Phänomen. Der ehrliche
+Richter bleibt der Shadow-Run bis Ende 2027. Und seine Macht-Frage — was kann der Shadow-Run bis März 2027
+überhaupt entscheiden, bei nur ~7 neuen Beinen bis dahin? — ist als vorab registrierter Test (T-Ext-R2)
+angenommen: Er arbeitet sie aus, ohne unsere Shadow-Daten anzufassen.
 
 **Erster Blick in den laufenden Versuch** *(Stand 28.11., 19/54 Instanzen, 0 INVALID — Zwischenstand, keine
 Auswertung)*: alle fertigen Bots nutzen ihr Budget bis zum letzten Call (ø Wiedersehen alle 87–154 Stunden —
@@ -372,8 +379,9 @@ geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zah
 ## Was wir bis hier gelernt haben
 
 1. **Der MA-Zustand allein ist kein Handels-Edge** — drei unabhängige Messungen, ein Urteil.
-2. **Aber die Lauf-Achse trägt:** Restweg/Restdauer sind vorhersagbar — in-sample stark,
-   out-of-sample gedämpft (2,5–3× Überschätzung ist der Preis der Ehrlichkeit).
+2. **Aber die Lauf-Achse trägt (mit Vorbehalt):** Restweg/Restdauer sind in-sample stark vorhersagbar,
+   out-of-sample gedämpft (2,5–3× Überschätzung) — und unter Purged-CV **dreht der Kontrast zur
+   4-Größen-Grundlinie sogar ins Negative** (D-43, 29.11.): die In-Sample-Stärke war großteils Struktur.
 3. **Volatilität ≠ Richtung** — die meisten „Signale" waren Volatilitäts-Signaturen.
 4. **Der Mensch kalibriert hervorragend** (83 % vs. 19 %) — wenn der Versuchsaufbau stimmt.
 5. **Foren homogenisieren** — Austausch ohne Blinding erzeugt Einheit, nicht Klugheit. Und der
@@ -382,20 +390,29 @@ geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zah
 7. **Wir suchten die Herde und fanden uns selbst** — sechs Frontier-Stimmen einig: gemessen wurde
    der Modus unseres eigenen Modells. Und: Bots ohne Gedächtnis haben keine Persönlichkeit,
    nur Sampling-Rauschen.
+8. **Kapazität ist nicht Information** — 391 Features schlagen die 4-Größen-Grundlinie auch, wenn man
+   die Features zeitlich VERSCHIEBT (+9 %); zieht man das Alignment heraus, bleibt eine Spur bei der
+   Restdauer (p_emp 0,25), kein Beleg. (Rolf Hafner hat auf diesem Punkt recht behalten — externe
+   Replikation ist das beste Werkzeug gegen die eigene Selbstüberschätzung.)
 
 ## Wo wir stehen — und wie es weitergeht
 
-**Jetzt:** Shadow-Kette läuft täglich (02:10 Uhr, Kette: sammeln → vorhersagen), das Modell
-m4-v1.0 ist öffentlich auf Hugging Face, der Bestand wächst: Trainingsdaten für 2027. Der Orchestrator für
-**v6-FREI** ist gebaut und verifiziert (21/21 Selbsttests) — die **54 Läufe** (9 Bots × 3 Seeds × 2 Arme)
-laufen im Hintergrund; das Audit kommt, wenn alle durch sind.
+**Jetzt:** Shadow-Kette läuft täglich (02:10 Uhr, Kette: sammeln → vorhersagen), der Bestand wächst:
+Trainingsdaten für 2027. Das Modell m4-v1.0 liegt bereit (Repo auf Hugging Face — privat, Public-Gate
+offen). **v6-FREI ist durch** (Kapitel 18): 54/54 Läufe + Audit. Und der Purged-CV-Nachtrag (D-43) hat
+den In-Sample-Kontrast unter dem Richtstuhl der Ehrlichkeit gedreht (siehe „Das Tagebuch wirkt (2)").
 
-**Demnächst (registriert):** **v6-Audit** (F1–F5: Emergenz, Lernkurve, Einstiegs-Wählerischeit,
-Gewinnschwellen, ehrlicher Baseline-Vergleich) + Bot-Tagebuch-Viewer (EX-6) · Forum-Manipulations-Arme
-(falscher Konsens einspielen · Sprecher-Reihenfolge permutieren · zweite Modellfamilie — Leser-Vorschlag,
-registriert, warten auf GO) · Volumen-Features (O3), Makro-Block (D-48/49),
-LightGBM als Zweitfamilie + ETH-Erstmodell (eigenes Gate), Lehrschicht L-8 (aus den Call-Audits),
-v1.1-Freeze mit Known-Issues F-018-1/F-023 behoben, XRP-Klines-Backfill.
+**Demnächst (registriert, Register WP-038):** Forum-Interventions-Arme (WP-041: falscher Konsens einspielen ·
+Sprecher-Reihenfolge permutieren · zweite Modellfamilie — Runner gebaut, Selbsttests 5/5, Smoke-Freigabe
+offen, Injektions-Quarantäne als feste Regel) · **T-Ext-R2: die Power-Analyse für die Shadow-Evals** — nur
+~7 neue Beine bis E1 (31.03.2027), also wird vorher vorab registriert, was dort überhaupt entschieden werden
+kann (Rolf Hafner arbeitet sie ohne unsere Shadow-Daten aus) · PBO/Deflated-Sharpe in die Audit-Werkstatt ·
+Bot-Traces als öffentliches HF-Agent-Traces-Dataset (nach Audit + Redaction) · Volumen-Features (O3),
+Makro-Block (D-48/49), LightGBM nur kapazitäts-bereinigt, Lehrschicht L-8 (aus den Call-Audits), v1.1-Freeze,
+XRP-Klines-Backfill · Social-Media-Batch 1 (X/Telegram/LinkedIn) wartet auf Freigabe. Ein Landschafts-Scan
+(WP-039) hält fest: Die freie Szene liest Text oder Signale — Filter-Zustands-Lesung mit
+Vorregistrierungskultur ist öffentlich nicht belegt; Bestätigungen kommen von FinRL-X (Deployment-Gaps),
+FreqAI (Walk-Forward) und der AFML-Methodik.
 
 **Der Ehrlichkeits-Fußabdruck** (was wir zurückgezogen haben): „1m führt 15m", „Verdichtung vor
 Bewegung", „50/100 bestätigt", U-3-Bruchrate, Kaskaden-Sichtbarkeit, D-38-„Kalibrierung hält"
@@ -407,7 +424,9 @@ Jede einzelne war richtig wichtig.
 > Kein Anlagerat, kein Handelssignal, keine Gewinnversprechen. Der echte Test läuft —
 > getimed, nicht geguckt — im Live-Shadow-2027.
 
-*Quellen: AAMS-Record (LTM #1–97, Diary, WH-001 v1.20, WH-003 mit E-15…E-18, WP-INDEX; Agent-Brief-Runde:
-WP-031/032 + `docs/external/2026-11-27-Agenten-Brief-antworten.md`; Explorer v3: WP-034; v6-FREI: WP-033) ·
+*Quellen: AAMS-Record (LTM #1–116, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
+Agent-Brief: WP-031/032 · Explorer v3: WP-034 · v6-FREI + G4-Audit: WP-033 · Korrespondenz & D-43-Nachtrag:
+WP-037 · Landschafts-Scan: WP-039 · Social-Media-Kanäle: WP-040 · Forum-Arme: WP-041) ·
 Freeze v1.0 `af72229d…` ·
-Modell m4-v1.0 · Letzter Eintrag: 2026-11-28.*
+Modell m4-v1.0 (Repo privat, Public-Gate offen) · Purged-CV-Nachtrag `out/m4_cv/` ·
+Letzter Eintrag: 2026-11-29.*
