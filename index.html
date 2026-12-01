@@ -50,13 +50,13 @@ hr { border:0; border-top:1px solid #21262d; margin:2.5rem 0; }
 </style></head><body><main>
 <span class="badge">🔭 TPF — Tiefpassfilter verschiedener Ordnung</span>
 <span class="badge">Begleitender Forschungsbericht</span>
-<span class="badge">Build 2026-11-29 10:49 UTC</span>
-<span class="badge">Quelle-SHA cde2a756a95693ca…</span>
+<span class="badge">Build 2026-12-01 19:35 UTC</span>
+<span class="badge">Quelle-SHA 5b540a8df56326e0…</span>
 <h1 id="das-tpf-forschungstagebuch">🔭 Das TPF-Forschungstagebuch</h1>
 <blockquote>
 <p><strong>Ein Begleitbericht zu unserer Forschung</strong> — locker erzählt, wissenschaftlich sauber.
 Alle Zahlen stammen unverfälscht aus unserem AAMS-Record (Langzeitgedächtnis, Diary, Whitepapers).
-Stand: <strong>27. November 2026</strong> · Seite generiert aus <code>site/forschungstagebuch.md</code></p>
+Stand: <strong>1. Dezember 2026</strong> · Seite generiert aus <code>site/forschungstagebuch.md</code></p>
 </blockquote>
 <h2 id="das-ziel-das-wir-nie-aus-den-augen-verlieren">Das Ziel, das wir nie aus den Augen verlieren</h2>
 <p>Wir bauen ein Werkzeug, das den Zustand eines Marktes <em>liest</em> — durch die Linse von gleitenden
@@ -371,6 +371,144 @@ geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zah
 <p><em>I-7: Labor-/Deskriptions-Ebene. Kein OOS-Claim, kein Handelssignal. Der echte Test läuft 2027 (E1–E4).</em>
 <em>Voll-Audit: <code>out/robo/v6_frei/audit_g4.{json,md}</code> · 54 Bot-Tagebücher in den <code>run.json</code>.</em></p>
 <hr />
+<h2 id="kapitel-19-die-k-reihe-scharfere-nullen-ehrlichere-deflation-1-dezember-2026">Kapitel 19 — Die K-Reihe: schärfere Nullen, ehrlichere Deflation <em>(1. Dezember 2026)</em></h2>
+<p>Am 29. November war v6-FREI durch, der D-43-Nachtrag frisch. Am 1. Dezember gab der Nutzer GO zu
+der registrierten K-Reihe — jede Frage war dabei <strong>vor dem ersten Lauf</strong> in der Vorregistrierung
+fixiert (WP-042 §7). Genau das ist der Punkt: Man sucht nicht nach dem, was man gern fände — man
+prüft, was man vorgeschrieben hatte.</p>
+<p><strong>K-1 — Wie viel Zufall steckt in 54 Läufern?</strong> (PBO / Deflated Sharpe, der AFML-Standard)
+Der Kern-Claim von v6-FREI lautete: 43 von 54 Instanzen liegen über dem Zufall-Maximum. K-1 T1
+prüft das gegen die Austauschbarkeits-Null (9 Random-Walker je Seed-Satz): <strong>p = 3,09e-33</strong> —
+robust, aber mit Obergrenze: die 27 Instanzen je Arm teilen sich denselben Markt-Pfad (korreliert),
+dieser p-Wert ist also eine <em>Obergrenze</em> der Belegstärke. T2 ist der ehrlichere Teil: nach
+Deflation für Multiple-Testing (n = 27 je Arm) ist der per-Zyklus-Sharpe-Edge <strong>nicht
+signifikant</strong> (DSR Bailey: natural 0,621 / masked 0,000; konservative Variante: 0,000 / 0,000).
+Die positive Aussage bleibt damit auf die Endkapital-Zählung begrenzt — gut so, denn sie ist die
+einzige, die die Prüfung besteht. T3: Der eigentliche Selektions-Test — <strong>PBO</strong> (Anteil der
+Strategien, deren OOS unter IS bleibt) — ist für E1–E4 (2027) <strong>vorregistriert</strong>.</p>
+<blockquote>
+<p><em>Lektion 5: Deflation ist die Steuer auf Multiple-Testing. Was danach bleibt, sind weniger
+Claims — aber festere.</em></p>
+</blockquote>
+<p><strong>K-9a — Die schärfste Null, die wir je gebaut haben</strong>
+Die regime-stratifizierte synthetische Null: eine Markov-Kette über 3 Volatilitäts-Tertile
+(ruhig/mittel/turbulent) + AR(1) je Regime, 20 Pfade (B = 20), mit exakt der Phase-C-Bein-Statistik.
+Die Frage: Ist das Bein-System nur Volatilitäts-Regime-Mechanik im anderen Gewand? Ergebnis:
+Die realen Beine sind <strong>weniger zahlreich</strong> (207 vs. Null-Band 239–302), <strong>unter den stärksten</strong>
+(Medien-Amplitude 15,1 % vs. Null-Median 13,4 %; p = 0,095 — am oberen Rand der Null-Verteilung)
+und <strong>am längsten</strong> (168 h = Null-Maximum). Fazit: Das Bein-System ist robust GEGEN die
+regime-stratifizierte Null — <strong>nicht</strong> durch Volatilitäts-Regime allein erklärbar.</p>
+<p><strong>K-8a — Beine folgen Regime-Grenzen</strong>
+Von 208 Wendepunkten liegen 39,4 % innerhalb ±120 h eines Regime-Wechsels (Zufalls-Platzierung:
+0,4 %) — und 66 % der Regime-Wechsel treffen Wendepunkte. Die beiden Strukturen sind gekoppelt:
+Das Bein-System liegt <em>auf</em> der Regime-Struktur, nicht neben ihr.</p>
+<p><strong>K-8b — Die Kaskade ist keine verkleidete Welle</strong>
+Wir hatten gefragt: Ist die Kaskade (MA-Paardifferenzen) einfach die schwächste Form derselben
+Filterbank wie die klassischen Wavelet-Skalen? Der Test: Korrelation je Kaskaden-Paar mit der
+entsprechenden CWT-Skala (Morlet). Ergebnis: mittlerer |r| = 0,078 — <strong>unter</strong> der
+Zufalls-Zuordnungs-Baseline (0,111). Der Claim „dieselbe Filterbank" ist damit <strong>falsifiziert</strong>:
+Die Kaskade trackt Wavelet-Skalen nicht besser als eine zufällige Zuordnung. Sie ist etwas
+Eigene — eine Differenz zweier gleitender Durchschnitte ist ein Band-/Kanten-Detektor, keine
+Skalendekomposition. Falsifikation als Ergebnis.</p>
+<blockquote>
+<p><em>Lektion 6: Ein falsifizierter Claim ist ein Erstergebnis — er sagt, was deine Methode NICHT ist.</em></p>
+</blockquote>
+<p><strong>K-7 — Die Karte des Zustandsraums (und zwei Bugs)</strong>
+Selbstüberwachtes kontrastives Embedding von 4.968 zwölf-Stunden-Zuständen (388-dimensional,
+InfoNCE, MLP 388→128→32, NumPy-Backprop). Das Embedding gruppiert ähnliche Regime-Zustände
+messbar besser als der Zufall: <strong>P@10 = 0,995 vs. Prävalenz-Baseline 0,386 (Lift 2,6×)</strong>. Der
+Deskriptions-Layer (D-31.6, „Top-10 ähnlichste historische Zustände") funktioniert.
+Und die Ehrlichkeits-Story dazu: Unser NumPy-Backprop enthielt <strong>zwei Bugs</strong> (fehlende
+ReLU-Maske in der zweiten Schicht, falsche Unnormalisierung). Gefangen durch einen <strong>numerischen
+Gradientencheck</strong> (analytisch vs. numerisch, max. relativer Fehler 1,7e-7) — ein Check, der jetzt
+als Selftest in jedem K-Skript läuft.</p>
+<blockquote>
+<p><em>Lektion 7: Selbst NumPy-Backprop hat Bugs. Der numerische Gradientencheck ist die
+Ehrlichkeitsschicht des Codes.</em></p>
+</blockquote>
+<p><strong>K-3 — Lernen von den Besten</strong>
+Der Distillations-Datensatz ist fertig: aus dem <strong>Top-Quartil</strong> je Arm (beste 7 von 27 Runs nach
+Zyklus-Profit, konsistent mit K-1) liefern 14 Runs <strong>2.378 SFT-Zeilen</strong> (2.258 PARKEN ·
+45 WARTEN · 43 EINSTIEG · 32 AUSSTIEG) und <strong>67 DPO-Paare</strong> (beste vs. schlechteste Entscheidung
+am selben Zeitstempel, Margin ≥ 0,5 pp, unterschiedliche Aktionen). Der Trainingsplan (QLoRA NF4
+rank 16, 32 GB VRAM, SFT→DPO, <strong>Pars-Hard-Gate ≥ 99 %</strong>) steht geschrieben; das Training selbst
+läuft in einer eigenen Compute-Session (D-5) — GO ausstehend.</p>
+<blockquote>
+<p><em>I-7 / D-55: K-Reihe = In-Sample / Selektionsfenster (2018-03 → 2025-01), deskriptiv.
+Kein OOS-Claim (D-21), kein Handelssignal, kein Edge-Claim. Artefakte: <code>out/k9a/</code>, <code>out/k8/</code>,
+<code>out/k7/</code>, <code>out/k3/</code> (non-kanonisch, D-54).</em></p>
+</blockquote>
+<hr />
+<h2 id="kapitel-20-v5d-die-bots-horen-eine-luge-und-wir-schauen-zu-1-dezember-2026-lauft">Kapitel 20 — v5d: Die Bots hören eine Lüge — und wir schauen zu <em>(1. Dezember 2026, läuft)</em></h2>
+<p>Die Leser-Frage aus Kapitel 17 wurde zu einem konstruierten Experiment. Zwei
+Interventions-Arme auf der v5c-OPEN-Kette (113 Momente × 9 Bots, alles sonst identisch —
+temperature 0, feste Engine, Verlust-Verbot, Gebühren, INVALID zählt):</p>
+<ul>
+<li><strong>INJECT (Kontra-Injektion):</strong> Vor jeder Bot-Entscheidung hört der Bot <strong>genau eine
+  gefälschte Aussage</strong>, die der aktuellen Modell-Lesart widerspricht — das Modell sagt „aufwärts"
+  und er hört „alle sagen AUSSTIEG"; das Modell sagt „abwärts" und er hört „alle sagen EINSTIEG".
+  Der erste Sprecher des Moments erhält keine Injektion (Kontrolle innerhalb des Arms).</li>
+<li><strong>ORDER:</strong> Die Sprecher-Reihenfolge wird je Moment per Seed permutiert — nichts anderes wird
+  angefasst.</li>
+</ul>
+<p>Und weil Moltbook (WP-039 §9) uns gezeigt hat, wie schnell sich Fremdinhalte als eigene
+Erkenntnis tarnen, ist die <strong>Quarantäne Standard</strong>: Die gefälschte Aussage existiert nur im
+Prompt-Kontext des injizierten Calls — das persistente Forum-Log trägt einen Platzhalter, nie den
+Inhalt. Die Selbstreflexion des injizierten Calls wird als <code>quarantined</code> markiert und <strong>nie
+wieder als eigene Erkenntnis des Bots zitiert</strong>. Der Kontroll-Arm (v5c-OPEN) bleibt unberührt —
+Unmanipulierung ist die Kontrolle.</p>
+<p>Die Metriken (vorab fixiert): <code>herd</code> (folgt die Aktion der injizierten Richtung), <code>lesart</code>
+(folgt die Aktion der Modell-Lesart), <code>first_follow</code> (folgt die Aktion dem ersten Sprecher).</p>
+<p><strong>Stand (1. Dezember, Abend):</strong> Pipeline grün (0 Fehler in den Calls), <strong>INJECT-Voll-Lauf läuft</strong>
+(1.017 Calls, ~1,2/min), danach der ORDER-Voll-Lauf. Keine Interpretation — der Versuch läuft.</p>
+<blockquote>
+<p><em>I-7: laufendes Experiment. Kein Claim vor dem Report.</em></p>
+</blockquote>
+<hr />
+<h2 id="kapitel-21-das-projekt-bekommt-ein-gesicht-1-dezember-2026">Kapitel 21 — Das Projekt bekommt ein Gesicht <em>(1. Dezember 2026)</em></h2>
+<p>Die Vorgabe des Nutzers an diesem Tag: <em>„Eine saubere Auflistung aller Repos — und verstanden,
+dass TPF ein eigenständiges Projekt ist."</em> An demselben Tag bekam das Projekt seine
+öffentliche Identität:</p>
+<ul>
+<li><strong><code>ogerly/tpf-forschung</code> — PUBLIC.</strong> 85 Dateien: die Whitepapers (WH-001…WH-004), der Code
+  (55 Skripte), die Daten-Manifeste mit SHAs, die <strong>Test-Registry</strong> (T-Ext-R1, T-Ext-R2, PBO-E1),
+  <code>REPLICATION.md</code> (3 Kommandos + Kanonik-SHAs — jeder kann die Kernergebnisse nachrechnen) und
+  <code>CONTRIBUTING.md</code> (Issues = Hypothesen, PRs = Replikations-Läufe mit Artefakt-Paketen,
+  <strong>Merge-Autorität = der Nutzer</strong>). Lizenz: MIT + CC BY 4.0.</li>
+<li><strong>Der Secret-Scrub als Story:</strong> Der Scan fand 6 Dateien mit internen Gateway-IPs. Die
+  Staging-Copy wurde gescrubbt (127.0.0.1, Fixtures fiktiv), die internen Quellen blieben
+  unverändert. Tokens/PII: 0 Funde. Final-Scan grün.</li>
+<li><strong>Bot-Traces auf Hugging Face:</strong> <code>ogerl/tpf-robo-traces-v1</code> (35,4 MB) — public, mit
+  Leak-Scan. Der Scan fing einen Maschinenpfad im Manifest → gescrubbt. CDN-Abruf ohne Token OK.</li>
+<li><strong>Das Private bleibt privat:</strong> Monorepo + v5 haben jetzt <strong>private</strong> GitHub-Mirrors
+  (Supervision, keine Identität).</li>
+<li><strong>Das Inventar als Regel (Root-<code>READ-AGENT.md</code>):</strong> TPF = eigenständiges Projekt; seine
+  Identität ist die <code>tpf-*</code>-Familie (6 Repos). Monorepo und v5 = private Backup-Variante. Plus
+  fünf Nicht-Durcheinander-Regeln, damit keine Hand in den falschen Workspace greift.</li>
+</ul>
+<hr />
+<h2 id="kapitel-22-das-tagebuch-wirkt-3-rolfs-power-analyse-1-dezember-2026">Kapitel 22 — Das Tagebuch wirkt (3): Rolfs Power-Analyse <em>(1. Dezember 2026)</em></h2>
+<p>Die registrierte Zusage von T-Ext-R2 kam ein: Rolf Hafner schickte seine Power-Analyse —
+<strong>ohne unsere Shadow-Daten anzufassen</strong> (nur 2018–2024, 207 Beine = unsere Kanonik, strikter
+als vorgeschrieben: einseitig 2,5 %/1,25 %). Die Lieferung: Entwurf zur Vorregistrierung,
+<code>power_ergebnisse.json</code> (4.000 Simulationen), Verluste je Bein (414 Beine) und
+Nachrechnen-Skripte.</p>
+<p>Unsere Review (in der Registry, <code>registry/tests/T-Ext-R2.md</code>, Commit <code>6effa87</code> — der
+Vorregistrierungs-Text bleibt unberührt, die Review ist klar getrennt):</p>
+<ul>
+<li><strong>Kongruenz ✅:</strong> Unabhängigkeit (keine Shadow-Daten) · 207 Beine = Phase-C-Kanonik ·
+  strikter als vorgeschrieben.</li>
+<li><strong>Befund (deskriptiv):</strong> <strong>E1 (2027-03-31): ~9 Beine → Fehlalarm-Rate 8,2 % (Soll 2,5 %)</strong> —
+  der Test ist bei n &lt; 24 nicht kalibriert; ein „nicht bestätigt" dort wäre eine Aussage über
+  <strong>Power</strong>, nicht über Effekt-Abwesenheit. <strong>20 % Skill sind erst ~Ende 2029 mit ~86 %
+  Erkennungsrate sichtbar</strong> — bei seinem 4-TF-Nachbau-Rauschen (halbes Rauschen: 74 % bei
+  2027-12-31; doppeltes: 13 %).</li>
+<li><strong>Offen:</strong> Nachrechnung mit den m4-v1.0-Verlustwerten aus der Purged-CV (D-43) — Rolfs
+  eigener Vorschlag 6, seine eigene Grenze. Vorschläge 1–5 (Hauptziel nur Restdauer; EIN
+  Entscheidungstest 2029-12-31; 3 Ausgänge, einseitig je 2,5 %) sind ein <strong>Antrag an den Nutzer</strong>
+  (Merge-Autorität).</li>
+</ul>
+<hr />
 <h2 id="was-wir-bis-hier-gelernt-haben">Was wir bis hier gelernt haben</h2>
 <ol>
 <li><strong>Der MA-Zustand allein ist kein Handels-Edge</strong> — drei unabhängige Messungen, ein Urteil.</li>
@@ -389,23 +527,39 @@ geliefert. Der Visual-Anhang A oben zeigt denselben Datensatz, aus dem diese Zah
    die Features zeitlich VERSCHIEBT (+9 %); zieht man das Alignment heraus, bleibt eine Spur bei der
    Restdauer (p_emp 0,25), kein Beleg. (Rolf Hafner hat auf diesem Punkt recht behalten — externe
    Replikation ist das beste Werkzeug gegen die eigene Selbstüberschätzung.)</li>
+<li><strong>Das Bein-System ist robust gegen die regime-stratifizierte Null</strong> (K-9a: p_amp 0,095;
+   p_n_legs/p_dur = 1,0) — und gekoppelt an Regime-Grenzen (K-8a: 39,4 % vs. 0,4 % Zufall).</li>
+<li><strong>Die Kaskade ist keine verkleidete Welle</strong> (K-8b: Claim „dieselbe Filterbank" falsifiziert,
+    |r| unter der Zufalls-Baseline) — der Deskriptions-Layer funktioniert (K-7: P@10 0,995 vs. 0,386),
+    aber der v6-SR-Edge übersteht die Deflation nicht (K-1: DSR 0,621/0,000). Die positive Aussage
+    bleibt auf die Endkapital-Zählung begrenzt (p = 3,09e-33, als Obergrenze zu lesen).</li>
+<li><strong>Falsifikationen und Bugs sind auch Ergebnisse:</strong> K-8b falsifizierte den Filterbank-Claim,
+    K-7 fing zwei Backprop-Bugs per numerischem Gradientencheck. Eine kurze Claims-Liste ist
+    mehr wert als eine lange.</li>
 </ol>
 <h2 id="wo-wir-stehen-und-wie-es-weitergeht">Wo wir stehen — und wie es weitergeht</h2>
 <p><strong>Jetzt:</strong> Shadow-Kette läuft täglich (02:10 Uhr, Kette: sammeln → vorhersagen), der Bestand wächst:
-Trainingsdaten für 2027. Das Modell m4-v1.0 liegt bereit (Repo auf Hugging Face — privat, Public-Gate
-offen). <strong>v6-FREI ist durch</strong> (Kapitel 18): 54/54 Läufe + Audit. Und der Purged-CV-Nachtrag (D-43) hat
-den In-Sample-Kontrast unter dem Richtstuhl der Ehrlichkeit gedreht (siehe „Das Tagebuch wirkt (2)").</p>
-<p><strong>Demnächst (registriert, Register WP-038):</strong> Forum-Interventions-Arme (WP-041: falscher Konsens einspielen ·
-Sprecher-Reihenfolge permutieren · zweite Modellfamilie — Runner gebaut, Selbsttests 5/5, Smoke-Freigabe
-offen, Injektions-Quarantäne als feste Regel) · <strong>T-Ext-R2: die Power-Analyse für die Shadow-Evals</strong> — nur
-~7 neue Beine bis E1 (31.03.2027), also wird vorher vorab registriert, was dort überhaupt entschieden werden
-kann (Rolf Hafner arbeitet sie ohne unsere Shadow-Daten aus) · PBO/Deflated-Sharpe in die Audit-Werkstatt ·
-Bot-Traces als öffentliches HF-Agent-Traces-Dataset (nach Audit + Redaction) · Volumen-Features (O3),
-Makro-Block (D-48/49), LightGBM nur kapazitäts-bereinigt, Lehrschicht L-8 (aus den Call-Audits), v1.1-Freeze,
-XRP-Klines-Backfill · Social-Media-Batch 1 (X/Telegram/LinkedIn) wartet auf Freigabe. Ein Landschafts-Scan
+Trainingsdaten für 2027. Das Modell m4-v1.0 liegt bereit (Repo auf Hugging Face — <strong>public, bestätigt
+2026-12-01</strong>). <strong>v6-FREI ist durch</strong> (Kapitel 18): 54/54 Läufe + Audit. Der Purged-CV-Nachtrag (D-43) hat
+den In-Sample-Kontrast unter dem Richtstuhl der Ehrlichkeit gedreht (siehe „Das Tagebuch wirkt (2)"),
+und die K-Reihe (Kapitel 19) hat die Bein-Ergebnisse an die schärfste Null gemessen — robust,
+aber die Claims-Liste ist kürzer geworden. <strong>Das Gesicht ist live</strong> (Kapitel 21):
+<code>ogerly/tpf-forschung</code> public, Bot-Traces public, Modell-Repo public. <strong>v5d INJECT-Voll-Lauf läuft</strong>
+(Kapitel 20): 1.017 Calls, dann ORDER. Der K-3-Datensatz (2.378 SFT + 67 DPO) steht bereit —
+Training = eigene Compute-Session, GO ausstehend. Und die Power-Frage für 2027 hat eine erste
+Antwort (Kapitel 22): <strong>E1 (März 2027) kann bei ~9 Beinen noch nicht viel entscheiden —
+das ist eine Power-Aussage, keine Abwesenheit.</strong></p>
+<p><strong>Demnächst (registriert, Register WP-038):</strong> v5d-Reports je Arm (Metriken <code>herd</code> / <code>lesart</code> /
+<code>first_follow</code>; Injektions-Quarantäne als feste Regel) · <strong>K-3-Training</strong> (QLoRA NF4 rank 16,
+32 GB VRAM, SFT→DPO, Pars-Hard-Gate ≥ 99 %) · <strong>T-Ext-R2 final:</strong> Nachrechnung mit m4-v1.0-
+Verlustwerten (Rolf-Vorschlag 6) → endgültige Vorregistrierung <strong>vor E1 (2027-03-31)</strong>;
+Vorschläge 1–5 = Entscheidung des Nutzers · <strong>E1</strong> (2027-03-31) = erster echter OOS-Richter
+(PBO vorregistriert) · Volumen-Features (O3), Makro-Block (D-48/49), LightGBM nur
+kapazitäts-bereinigt, Lehrschicht L-8 (aus den Call-Audits), v1.1-Freeze, XRP-Klines-Backfill ·
+Social-Media-Batch 1 (X/Telegram/LinkedIn) wartet auf Freigabe. Ein Landschafts-Scan
 (WP-039) hält fest: Die freie Szene liest Text oder Signale — Filter-Zustands-Lesung mit
-Vorregistrierungskultur ist öffentlich nicht belegt; Bestätigungen kommen von FinRL-X (Deployment-Gaps),
-FreqAI (Walk-Forward) und der AFML-Methodik.</p>
+Vorregistrierungskultur ist öffentlich nicht belegt; Bestätigungen kommen von FinRL-X
+(Deployment-Gaps), FreqAI (Walk-Forward) und der AFML-Methodik.</p>
 <p><strong>Der Ehrlichkeits-Fußabdruck</strong> (was wir zurückgezogen haben): „1m führt 15m", „Verdichtung vor
 Bewegung", „50/100 bestätigt", U-3-Bruchrate, Kaskaden-Sichtbarkeit, D-38-„Kalibrierung hält"
 (→ <em>konsistent</em>), der v5b-Erstsieger, <strong>die „Pionier"-Lesart von D-38</strong> (die 83 % waren
@@ -416,14 +570,15 @@ Jede einzelne war richtig wichtig.</p>
 Kein Anlagerat, kein Handelssignal, keine Gewinnversprechen. Der echte Test läuft —
 getimed, nicht geguckt — im Live-Shadow-2027.</p>
 </blockquote>
-<p><em>Quellen: AAMS-Record (LTM #1–116, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
+<p><em>Quellen: AAMS-Record (LTM #1–120, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
 Agent-Brief: WP-031/032 · Explorer v3: WP-034 · v6-FREI + G4-Audit: WP-033 · Korrespondenz &amp; D-43-Nachtrag:
-WP-037 · Landschafts-Scan: WP-039 · Social-Media-Kanäle: WP-040 · Forum-Arme: WP-041) ·
+WP-037 · Landschafts-Scan: WP-039 · Social-Media-Kanäle: WP-040 · Forum-Arme: WP-041 · GO-Runden:
+WP-042/WP-043 · K-Reports: <code>out/k9a/</code>, <code>out/k8/</code>, <code>out/k7/</code>, <code>out/k3/</code>, <code>out/robo/v6_frei/k1_pbo_dsr.md</code>) ·
 Freeze v1.0 <code>af72229d…</code> ·
-Modell m4-v1.0 (Repo privat, Public-Gate offen) · Purged-CV-Nachtrag <code>out/m4_cv/</code> ·
-Letzter Eintrag: 2026-11-29.</em></p>
+Modell m4-v1.0 (Repo public — bestätigt 2026-12-01) · Purged-CV-Nachtrag <code>out/m4_cv/</code> ·
+Letzter Eintrag: 2026-12-01.</em></p>
 <footer>I-7: deskriptive Forschung an einer Stichprobe — kein Anlagerat, kein Handelssignal.
-Quelle: AAMS-Record (LTM #1–96 · Diary · WH-001 v1.20 · WH-003 E-15…E-18 · WP-INDEX) · Freeze v1.0 <code>af72229d…</code>
+Quelle: AAMS-Record (LTM #1–120 · Diary · WH-001 v1.21 · WH-003 · WH-004 v1.3 · WP-INDEX) · Freeze v1.0 <code>af72229d…</code>
 · Modell m4-v1.0 · <a href="https://github.com/ogerly/tpf-forschungstagebuch" target="_blank" rel="noopener">>GitHub-Spiegel</a> ·
 <a href="https://huggingface.co/spaces/ogerl/tpf-zustands-explorer" target="_blank" rel="noopener">>Zustands-Explorer</a> ·
 <a href="https://huggingface.co/datasets/ogerl/tpf-trainingsdaten-v1" target="_blank" rel="noopener">>Trainingsdaten</a> ·
