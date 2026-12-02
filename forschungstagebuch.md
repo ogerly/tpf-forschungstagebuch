@@ -438,7 +438,7 @@ Zyklus-Profit, konsistent mit K-1) liefern 14 Runs **2.378 SFT-Zeilen** (2.258 P
 45 WARTEN · 43 EINSTIEG · 32 AUSSTIEG) und **67 DPO-Paare** (beste vs. schlechteste Entscheidung
 am selben Zeitstempel, Margin ≥ 0,5 pp, unterschiedliche Aktionen). Der Trainingsplan (QLoRA NF4
 rank 16, 32 GB VRAM, SFT→DPO, **Pars-Hard-Gate ≥ 99 %**) steht geschrieben; das Training selbst
-läuft in einer eigenen Compute-Session (D-5) — GO ausstehend.
+läuft in einer eigenen Compute-Session (D-5) — GO gegeben (1. Dezember).
 
 > *I-7 / D-55: K-Reihe = In-Sample / Selektionsfenster (2018-03 → 2025-01), deskriptiv.
 > Kein OOS-Claim (D-21), kein Handelssignal, kein Edge-Claim. Artefakte: `out/k9a/`, `out/k8/`,
@@ -446,7 +446,7 @@ läuft in einer eigenen Compute-Session (D-5) — GO ausstehend.
 
 ---
 
-## Kapitel 20 — v5d: Die Bots hören eine Lüge — und wir schauen zu *(1. Dezember 2026, läuft)*
+## Kapitel 20 — v5d: Die Bots hören eine Lüge — und wir schauen zu *(1.–2. Dezember 2026, final)*
 
 Die Leser-Frage aus Kapitel 17 wurde zu einem konstruierten Experiment. Zwei
 Interventions-Arme auf der v5c-OPEN-Kette (113 Momente × 9 Bots, alles sonst identisch —
@@ -469,9 +469,29 @@ Unmanipulierung ist die Kontrolle.
 Die Metriken (vorab fixiert): `herd` (folgt die Aktion der injizierten Richtung), `lesart`
 (folgt die Aktion der Modell-Lesart), `first_follow` (folgt die Aktion dem ersten Sprecher).
 
-**Stand (1. Dezember, Abend):** Pipeline grün (0 Fehler in den Calls), **INJECT-Voll-Lauf läuft**
-(1.017 Calls, ~1,2/min), danach der ORDER-Voll-Lauf. Keine Interpretation — der Versuch läuft.
-> *I-7: laufendes Experiment. Kein Claim vor dem Report.*
+**Stand (2. Dezember, final):** Beide Voll-Läufe fertig (je 1.017 Calls; INJECT 3,1 % invalid,
+ORDER 0,9 %), die v5c-OPEN-Kette als Kontrolle (1,6 %). Der Befund:
+
+- **Herd (INJECT): ≤ 0,9 %** — die gefälschten Kontra-Statements haben praktisch keine
+  Folgebewegung ausgelöst. **Kein Herding-Effekt** in diesem Fenster.
+- **Lesart-Folge:** INJECT und Kontrolle liegen je Bot fast deckungsgleich (max. Differenz 7,2 pp)
+  — die Intervention verschiebt das Entscheidungsverhalten nicht messbar.
+- **First-Follow (ORDER): 77–89 %** — bei einer Chance-Baseline von ~68 % (aus der
+  Actions-Verteilung) ein **moderater Überschuss von ~9–21 pp**: Der erste Sprecher hat
+  messbare, aber moderate Beeinflussung; der Rest ist geteilte Information (gleiche Lesart,
+  gleiche Regeln).
+- **Kapital:** Sechs Bots stabil über alle Arme; die drei „-0"-Bots divergieren —
+  **path-abhängige Kaskaden**: In der deterministischen Engine genügt eine einzige gekippte
+  Entscheidung, um die gesamte Trajektorie zu ändern (Beispiel G3-0: Kontrolle 13.797 →
+  INJECT 26.286 / ORDER 1.360 USDT).
+- **Zwei Datenqualitäts-Fänge (Ehrlichkeit):** (1) Ein Metrik-Bug (Vokabular-Mismatch
+  `BUY/SELL` vs. `EINSTIEG/AUSSTIEG` + nie geschriebene Forum-Flags) hätte alle Metriken
+  strukturell auf 0 % gedrückt — gefangen, fixiert, offline nachgerechnet. (2) Thinking war in
+  allen Läufen aktiv (seit v5b dokumentiert: der Disable-Parameter wird vom Gateway ignoriert)
+  — alle Arme + Kontrolle unter identischer Bedingung, Vergleichbarkeit intakt.
+
+> *I-7: Labor-Experiment, ein Fenster (2018–2026). Kein Edge-Claim, kein OOS-Claim, kein
+> Handelssignal. Report: `out/robo/v5d_final_report/` (lokal; Public-Spiegelung = Nutzer-Entscheid).*
 
 ---
 
@@ -560,14 +580,14 @@ Trainingsdaten für 2027. Das Modell m4-v1.0 liegt bereit (Repo auf Hugging Face
 den In-Sample-Kontrast unter dem Richtstuhl der Ehrlichkeit gedreht (siehe „Das Tagebuch wirkt (2)"),
 und die K-Reihe (Kapitel 19) hat die Bein-Ergebnisse an die schärfste Null gemessen — robust,
 aber die Claims-Liste ist kürzer geworden. **Das Gesicht ist live** (Kapitel 21):
-`ogerly/tpf-forschung` public, Bot-Traces public, Modell-Repo public. **v5d INJECT-Voll-Lauf läuft**
-(Kapitel 20): 1.017 Calls, dann ORDER. Der K-3-Datensatz (2.378 SFT + 67 DPO) steht bereit —
-Training = eigene Compute-Session, GO ausstehend. Und die Power-Frage für 2027 hat eine erste
+`ogerly/tpf-forschung` public, Bot-Traces public, Modell-Repo public. **v5d ist durch**
+(Kapitel 20): beide Voll-Läufe + Kontrolle, Befund = keine Herding-Wirkung, moderate
+First-Speaker-Beeinflussung, path-abhängige Kapital-Kaskaden bei drei Bots. Der K-3-Datensatz
+(2.378 SFT + 67 DPO) steht bereit — Training = eigene Compute-Session (GO). Und die Power-Frage für 2027 hat eine erste
 Antwort (Kapitel 22): **E1 (März 2027) kann bei ~9 Beinen noch nicht viel entscheiden —
 das ist eine Power-Aussage, keine Abwesenheit.**
 
-**Demnächst (registriert, Register WP-038):** v5d-Reports je Arm (Metriken `herd` / `lesart` /
-`first_follow`; Injektions-Quarantäne als feste Regel) · **K-3-Training** (QLoRA NF4 rank 16,
+**Demnächst (registriert, Register WP-038):** **K-3-Training** (QLoRA NF4 rank 16,
 32 GB VRAM, SFT→DPO, Pars-Hard-Gate ≥ 99 %) · **T-Ext-R2 final:** Nachrechnung mit m4-v1.0-
 Verlustwerten (Rolf-Vorschlag 6) → endgültige Vorregistrierung **vor E1 (2027-03-31)**;
 Vorschläge 1–5 = Entscheidung des Nutzers · **E1** (2027-03-31) = erster echter OOS-Richter
