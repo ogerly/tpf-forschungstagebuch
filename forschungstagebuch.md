@@ -544,6 +544,43 @@ Vorregistrierungs-Text bleibt unberührt, die Review ist klar getrennt):
 
 ---
 
+## Kapitel 23 — Die zweite Meinung: andere Bäume lesen denselben Zustand *(3. Dezember 2026)*
+
+Der Kontrast „Zustandsvektor (391 Features) schlägt die 4-Größen-Grundlinie" — das Kern-
+Ergebnis von Phase D — war bisher immer mit einem einzigen Instrument gemessen: der HGBR-
+Familie. Die registrierte Frage der Zweitfamilie (WP-024, Nutzer-„ok"): **Hält der Kontrast
+unter einem unabhängigen Algorithmus — oder ist er ein Spezialeffekt von HGBR?**
+
+**Aufbau (präregistriert, vor dem Lauf fixiert):** exakt dieselben Daten (SHA-verifiziert),
+dasselbe Selektionsfenster (2018-03 → 2025-01, **kein OOS**), dieselbe Primärzelle
+(12h k3 × p50 × Restweg/Restdauer × M1/M0) — und LightGBM 4.7 mit 1:1-Parameter-Mapping
+(100 Bäume, 31 Blätter, 255 Bins, Seed 42). Determinismus war bis bit-identisch verifiziert.
+
+**Ergebnis:**
+
+| Zielgröße | Gain (M0−M1) HGBR | Gain LightGBM | Verhältnis |
+|---|---|---|---|
+| Restweg (amp) | +0.0279 | **+0.0297** | 1.06 |
+| Restdauer (dur) | +2704 min | **+2760 min** | 1.02 |
+
+Die beiden Familien stimmen innerhalb von 2–7 % überein: Der In-Sample-Kontrast ist **kein
+Familien-Artefakt** — er ist keine Eigenschaft des einen Algorithmus.
+
+**Der ehrliche Kontext (D-43 bleibt stehen):** Unter Purged-CV dreht derselbe Kontrast ins
+Negative (amp −11.0 %, dur −32.0 %; Shift-Null: amp p = 0.85, dur p = 0.25). B5 rettet den
+Kontrast also **nicht** — er verändert die Interpretation: Was In-Sample sichtbar ist, ist
+eine zeitliche Struktur, die **beide** Familien finden — und die unter Embargo verschwindet.
+Familien-Stabilität ist keine Edge; das Überfitting-Urteil („Lernen" #2) steht. m4 (HGBR)
+bleibt das kanonische Erstmodell — LightGBM ist die zweite Meinung, nicht die Nachfolge.
+
+> *I-7: Laborbefund, Selektionsfenster (in-sample), kein OOS (D-21), kein Edge-Claim.
+> Report: `out/b5_lightgbm/` (lokal). Prozess-Ehrlichkeit: Der erste Lauf wurde von einem
+> Server-Restart getötet (ohne Schaden — der Lauf ist rein lesend), und eine Selftest-
+> Toleranz war zu streng (4.77e-09 == exakt float32-Darstellungsfehler — verifiziert,
+> dokumentiert, 6/6 grün).*
+
+---
+
 ## Was wir bis hier gelernt haben
 
 1. **Der MA-Zustand allein ist kein Handels-Edge** — drei unabhängige Messungen, ein Urteil.
@@ -571,6 +608,11 @@ Vorregistrierungs-Text bleibt unberührt, die Review ist klar getrennt):
 11. **Falsifikationen und Bugs sind auch Ergebnisse:** K-8b falsifizierte den Filterbank-Claim,
     K-7 fing zwei Backprop-Bugs per numerischem Gradientencheck. Eine kurze Claims-Liste ist
     mehr wert als eine lange.
+12. **Der In-Sample-Kontrast ist kein Familien-Artefakt** — LightGBM, ein unabhängiger
+    Algorithmus, reproduziert den M1-vs-M0-Kontrast von HGBR innerhalb von 2–7 %
+    (Kapitel 23). Zusammengesetzt mit D-43 ergibt das ein kohärentes Bild: Was In-Sample
+    sichtbar ist, ist eine zeitliche Struktur, die beide Familien finden — und die unter
+    Embargo verschwindet. **Familien-Stabilität ≠ Edge.**
 
 ## Wo wir stehen — und wie es weitergeht
 
@@ -582,7 +624,9 @@ und die K-Reihe (Kapitel 19) hat die Bein-Ergebnisse an die schärfste Null geme
 aber die Claims-Liste ist kürzer geworden. **Das Gesicht ist live** (Kapitel 21):
 `ogerly/tpf-forschung` public, Bot-Traces public, Modell-Repo public. **v5d ist durch**
 (Kapitel 20): beide Voll-Läufe + Kontrolle, Befund = keine Herding-Wirkung, moderate
-First-Speaker-Beeinflussung, path-abhängige Kapital-Kaskaden bei drei Bots. Der K-3-Datensatz
+First-Speaker-Beeinflussung, path-abhängige Kapital-Kaskaden bei drei Bots. **Die zweite
+Meinung ist da** (Kapitel 23): Der In-Sample-Kontrast reproduziert sich in LightGBM
+innerhalb von 2–7 % — er ist kein Familien-Artefakt; das D-43-Urteil (Embargo) steht. Der K-3-Datensatz
 (2.378 SFT + 67 DPO) steht bereit — Training = eigene Compute-Session (GO). Und die Power-Frage für 2027 hat eine erste
 Antwort (Kapitel 22): **E1 (März 2027) kann bei ~9 Beinen noch nicht viel entscheiden —
 das ist eine Power-Aussage, keine Abwesenheit.**
@@ -590,9 +634,11 @@ das ist eine Power-Aussage, keine Abwesenheit.**
 **Demnächst (registriert, Register WP-038):** **K-3-Training** (QLoRA NF4 rank 16,
 32 GB VRAM, SFT→DPO, Pars-Hard-Gate ≥ 99 %) · **T-Ext-R2 final:** Nachrechnung mit m4-v1.0-
 Verlustwerten (Rolf-Vorschlag 6) → endgültige Vorregistrierung **vor E1 (2027-03-31)**;
-Vorschläge 1–5 = Entscheidung des Nutzers · **E1** (2027-03-31) = erster echter OOS-Richter
-(PBO vorregistriert) · Volumen-Features (O3), Makro-Block (D-48/49), LightGBM nur
-kapazitäts-bereinigt, Lehrschicht L-8 (aus den Call-Audits), v1.1-Freeze, XRP-Klines-Backfill ·
+Vorschläge 1–5 = **PARKEN** (Nutzer-Entscheidung 2026-12-02; E1–E4 läuft wie registriert) ·
+**E1** (2027-03-31) = erster echter OOS-Richter
+(PBO vorregistriert) · **B6: ETH-Erstmodell** (registriert, nach B5 — LightGBM-Zweitfamilie ist
+durch, Kapitel 23) · Volumen-Features (O3), Makro-Block (D-48/49), Lehrschicht L-8 (aus den
+Call-Audits), v1.1-Freeze, XRP-Klines-Backfill ·
 Social-Media-Batch 1 (X/Telegram/LinkedIn) wartet auf Freigabe. Ein Landschafts-Scan
 (WP-039) hält fest: Die freie Szene liest Text oder Signale — Filter-Zustands-Lesung mit
 Vorregistrierungskultur ist öffentlich nicht belegt; Bestätigungen kommen von FinRL-X
@@ -608,10 +654,11 @@ Jede einzelne war richtig wichtig.
 > Kein Anlagerat, kein Handelssignal, keine Gewinnversprechen. Der echte Test läuft —
 > getimed, nicht geguckt — im Live-Shadow-2027.
 
-*Quellen: AAMS-Record (LTM #1–120, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
+*Quellen: AAMS-Record (LTM #1–122, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
 Agent-Brief: WP-031/032 · Explorer v3: WP-034 · v6-FREI + G4-Audit: WP-033 · Korrespondenz & D-43-Nachtrag:
 WP-037 · Landschafts-Scan: WP-039 · Social-Media-Kanäle: WP-040 · Forum-Arme: WP-041 · GO-Runden:
-WP-042/WP-043 · K-Reports: `out/k9a/`, `out/k8/`, `out/k7/`, `out/k3/`, `out/robo/v6_frei/k1_pbo_dsr.md`) ·
+WP-042/WP-043 · B5-Zweitfamilie: WP-045 + `out/b5_lightgbm/` · K-Reports: `out/k9a/`, `out/k8/`, `out/k7/`,
+`out/k3/`, `out/robo/v6_frei/k1_pbo_dsr.md`) ·
 Freeze v1.0 `af72229d…` ·
 Modell m4-v1.0 (Repo public — bestätigt 2026-12-01) · Purged-CV-Nachtrag `out/m4_cv/` ·
-Letzter Eintrag: 2026-12-01.*
+Letzter Eintrag: 2026-12-03.*
