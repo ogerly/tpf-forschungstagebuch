@@ -581,6 +581,65 @@ bleibt das kanonische Erstmodell — LightGBM ist die zweite Meinung, nicht die 
 
 ---
 
+## Kapitel 24 — ETH lernt mit: das zweite Modell und die Disziplin davor *(3. Dezember 2026)*
+
+Drei Tage nach dem ETH-Transfer (Phase E) bekam die Frage „War der BTC-Befund ein BTC-Zufall?"
+eine zweite Antwort — diesmal nicht als Kontrast-Report, sondern als **fertiges Modell**. Auf
+Nutzer-„Go - Go" lief die registrierte ETH-Variante des Erstmodell-Freeze (WP-047): dasselbe
+Setup wie m4-v1.0 — HGBR-Quantil, Zelle 12h k3 × p50 × Restweg/Restdauer, kausale Grundlinie
+(D-53), 391 Features —, nur eben auf den ETH-Zustandsmatrizen (SHA `f860b6da…`).
+
+**Ergebnis: m4-eth-v1.0 ist gefroren.** 11/11 Self-Tests in zwei Läufen, die Wertidentität
+gegen den Reparatur-Report bei Δ = 0,00e+00, zehn signierte Artefakte. In-Sample trägt die
+Zelle auf ETH wie auf BTC: Restweg +0.0338, Restdauer +2.472 min. Und der ehrliche Rahmen
+wird mitgeliefert: Der ETH-OOS-Zeitraum ist seit Phase E **verbraucht** (D-21) — der Freeze
+zitiert das Phase-E-Urteil (Restweg überträgt nicht, Restdauer nur mit 7 % des In-Sample-Werts)
+und macht keinen eigenen OOS-Claim. Beim ehrlichen Zuhören blieb auch eine Kleinigkeit:
+ONNX-Exporte sind **byte-variabel** (der Exporter schreibt Laufzeit-Metadaten) — isoliert belegt
+bei bit-identischen Ausgaben. Und der M0-Unterschied zwischen Phase-E-Report und Freeze
+entpuppte sich als Zeitstempel-Frage: Der alte Report predatet das kausale M0 (D-53). Der
+Freeze nutzt den kanonischen Pfad, die BTC-Kontrolle ist exakt — die Notiz steht im Artefakt.
+
+Ebenfalls neu: **WH-005, die Tuning- und Trainings-Disziplin.** Ein Whitepaper, das die
+Regeln zwischen den Modellen festhält — die Kette L0–L7 (Daten → Labels → Fit → Audit →
+Freeze → Shadow → LLM → Refresh), eine Neu-Weg-Checkliste (neue Tuning-Ideen finden ihren
+Platz oder werden abgelehnt, mit Grund) und die alten Wahrheiten: OOS genau einmal, lokal
+rechnen, vorab registrieren, Zahlen mit ihrem Charakter labeln. Die Queue dahinter hat eine
+Nummer mehr: **T-2 = erledigt** (dieses Kapitel), **T-1 = das nächste Kapitel**.
+
+> *I-7: In-Sample-Befunde auf dem Selektionsfenster; kein OOS (D-21), kein Edge-Claim.
+> ETH-Modell-Repo auf Hugging Face: liegt bereit, Upload = Nutzer-Gate.
+> Record: WP-047 + `out/m4_eth_model/` (lokal).*
+
+## Kapitel 25 — Die gedrosselte Leitung: Training aufschieben, Kette weiterbauen *(3.–4. Dezember 2026)*
+
+Die K-3-Destillation (QLoRA auf 2.378 SFT- + 67 DPO-Beispielen aus unseren eigenen auditierten
+Bot-Entscheidungen) hatte ein GO, einen Plan und eine Maschine: RTX 5090, 32 GB. Und dann
+begann das ehrlichste Kapitel seit langem — über alles, was **vor** dem Training steht.
+
+**Die GPU ist kein Selbstbedienungstisch.** Das Agent-Modell (qwen3.8-27b in LM Studio) bleibt
+dauerhaft geladen — feste Regel. Für das Trainingsfenster entlud der Nutzer selbst; die
+Umgebung war in einer Nacht fertig (venv, CUDA an, Self-Test 17/17), die Trainingsdaten lagen
+schon bereit. Was fehlte, war ernüchternd simpel: **trainierbare Gewichte.** Das LM-Studio-
+Format (GGUF) ist zum Lesen gebaut, nicht zum Trainieren — wir brauchten safetensors:
+18 Shards, 55,6 GB.
+
+**Dann die Messung, die alles erklärt.** Der Download riss immer wieder ab. Statt zu raten,
+wurde gemessen (unabhängiger Range-Request): 28 KB/s auf dem CDN — das wären 22 Tage. Der
+Mirror: 80 KB/s — acht Tage. Nachts dasselbe Netz: 10–18 MB/s. Der Praxistest bestätigte es
+(Neustart tagsüber: 114 KB/s) — die Leitung drosselt tagsüber; auch GitHub und der Mirror
+wurden langsam. Kein Code-Defekt, kein Token-Problem: **die Infrastruktur ist die Nachricht.**
+
+Wir brachen sauber ab, bevor teuer wurde: Prozesse beendet, Wächter verifiziert, **10,2 GB
+Cache resumable** — nichts wird zweimal geladen. Das Training startet im Nutzer-Fenster über
+ein Resume-Skript (Download zu Ende → Self-Test → VRAM-Gate → Lauf), die Shadow-Kette lief
+unabhängig davon weiter und sammelt seitdem jede Nacht weiter Trainingssdaten für 2027.
+
+> *I-7: Prozess-Kapitel, kein Ergebnis-Claim. Drosselung = 1 Tag Messreihe, plausibel, nicht
+> bewiesen. Record: WP-046 §5/§10 + `out/k3/` + `WORKING/TOOLS/phase_k/k3_resume.sh` (lokal).*
+
+---
+
 ## Was wir bis hier gelernt haben
 
 1. **Der MA-Zustand allein ist kein Handels-Edge** — drei unabhängige Messungen, ein Urteil.
@@ -613,6 +672,10 @@ bleibt das kanonische Erstmodell — LightGBM ist die zweite Meinung, nicht die 
     (Kapitel 23). Zusammengesetzt mit D-43 ergibt das ein kohärentes Bild: Was In-Sample
     sichtbar ist, ist eine zeitliche Struktur, die beide Familien finden — und die unter
     Embargo verschwindet. **Familien-Stabilität ≠ Edge.**
+13. **Die Infrastruktur ist Teil des Experiments** — der schnellste Plan bricht an der
+    langsamsten Leitung: messen (Range-Request statt raten), sauber abbrechen, resumable
+    bauen, Fenster reservieren (Kapitel 25). Und: GGUF ist zum Lesen gebaut, nicht zum
+    Trainieren — trainierbare Gewichte brauchen ihr eigenes Format.
 
 ## Wo wir stehen — und wie es weitergeht
 
@@ -626,18 +689,24 @@ aber die Claims-Liste ist kürzer geworden. **Das Gesicht ist live** (Kapitel 21
 (Kapitel 20): beide Voll-Läufe + Kontrolle, Befund = keine Herding-Wirkung, moderate
 First-Speaker-Beeinflussung, path-abhängige Kapital-Kaskaden bei drei Bots. **Die zweite
 Meinung ist da** (Kapitel 23): Der In-Sample-Kontrast reproduziert sich in LightGBM
-innerhalb von 2–7 % — er ist kein Familien-Artefakt; das D-43-Urteil (Embargo) steht. Der K-3-Datensatz
-(2.378 SFT + 67 DPO) steht bereit — Training = eigene Compute-Session (GO). Und die Power-Frage für 2027 hat eine erste
+innerhalb von 2–7 % — er ist kein Familien-Artefakt; das D-43-Urteil (Embargo) steht.
+**ETH lernt mit** (Kapitel 24): m4-eth-v1.0 ist gefroren — dasselbe Setup wie das
+BTC-Erstmodell, auf den ETH-Matrizen, mit WH-005 als Disziplin-Rahmen daneben. **K-3
+(Destillation) ist GO und vorbereitet — pausiert an der gedrosselten Leitung** (Kapitel 25):
+10,2 GB Cache resumable, Start im Nutzer-Fenster (Nachtfenster); die Shadow-Kette sammelt
+unabhängig weiter (05.12.: BTC 48 / ETH 29 Predictions, 0 Lücken). Und die Power-Frage für 2027 hat eine erste
 Antwort (Kapitel 22): **E1 (März 2027) kann bei ~9 Beinen noch nicht viel entscheiden —
 das ist eine Power-Aussage, keine Abwesenheit.**
 
-**Demnächst (registriert, Register WP-038):** **K-3-Training** (QLoRA NF4 rank 16,
-32 GB VRAM, SFT→DPO, Pars-Hard-Gate ≥ 99 %) · **T-Ext-R2 final:** Nachrechnung mit m4-v1.0-
-Verlustwerten (Rolf-Vorschlag 6) → endgültige Vorregistrierung **vor E1 (2027-03-31)**;
-Vorschläge 1–5 = **PARKEN** (Nutzer-Entscheidung 2026-12-02; E1–E4 läuft wie registriert) ·
+**Demnächst (registriert, Queue WP-046 + Register WP-038):** **K-3-Training** — Resume im
+Nutzer-Fenster (`k3_resume.sh`: Download zu Ende → Selftest → VRAM-Gate → Lauf;
+Pars-Hard-Gate ≥ 99 %, DPO-Winrate > 55 %) · **ETH-Modell-Repo auf Hugging Face**
+(liegt bereit, Public-Gate = Nutzer) · **T-Ext-R2 final:** endgültige Vorregistrierung
+**vor E1 (2027-03-31)**; Vorschläge 1–5 = **PARKEN** (Nutzer-Entscheidung 2026-12-02;
+E1–E4 läuft wie registriert) ·
 **E1** (2027-03-31) = erster echter OOS-Richter
-(PBO vorregistriert) · **B6: ETH-Erstmodell** (registriert, nach B5 — LightGBM-Zweitfamilie ist
-durch, Kapitel 23) · Volumen-Features (O3), Makro-Block (D-48/49), Lehrschicht L-8 (aus den
+(PBO vorregistriert) · **T-3 m4 v1.1** erst nach E1 (neues OOS = Shadow, D-21) · Volumen-Features
+(O3), Makro-Block (D-48/49), Lehrschicht L-8 (aus den
 Call-Audits), v1.1-Freeze, XRP-Klines-Backfill ·
 Social-Media-Batch 1 (X/Telegram/LinkedIn) wartet auf Freigabe. Ein Landschafts-Scan
 (WP-039) hält fest: Die freie Szene liest Text oder Signale — Filter-Zustands-Lesung mit
@@ -654,11 +723,14 @@ Jede einzelne war richtig wichtig.
 > Kein Anlagerat, kein Handelssignal, keine Gewinnversprechen. Der echte Test läuft —
 > getimed, nicht geguckt — im Live-Shadow-2027.
 
-*Quellen: AAMS-Record (LTM #1–122, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WP-INDEX + Register WP-038;
+*Quellen: AAMS-Record (LTM #1–126, Diary, WH-001 v1.21, WH-003, WH-004 v1.3, WH-005 v1.0, WP-INDEX + Register WP-038;
 Agent-Brief: WP-031/032 · Explorer v3: WP-034 · v6-FREI + G4-Audit: WP-033 · Korrespondenz & D-43-Nachtrag:
 WP-037 · Landschafts-Scan: WP-039 · Social-Media-Kanäle: WP-040 · Forum-Arme: WP-041 · GO-Runden:
-WP-042/WP-043 · B5-Zweitfamilie: WP-045 + `out/b5_lightgbm/` · K-Reports: `out/k9a/`, `out/k8/`, `out/k7/`,
+WP-042/WP-043 · B5-Zweitfamilie: WP-045 + `out/b5_lightgbm/` · Tuning-Queue + T-1-Resume: WP-046 +
+`out/k3/` + `WORKING/TOOLS/phase_k/k3_resume.sh` · B6-ETH-Freeze: WP-047 + `out/m4_eth_model/` ·
+K-Reports: `out/k9a/`, `out/k8/`, `out/k7/`,
 `out/k3/`, `out/robo/v6_frei/k1_pbo_dsr.md`) ·
 Freeze v1.0 `af72229d…` ·
-Modell m4-v1.0 (Repo public — bestätigt 2026-12-01) · Purged-CV-Nachtrag `out/m4_cv/` ·
-Letzter Eintrag: 2026-12-03.*
+Modell m4-v1.0 (Repo public — bestätigt 2026-12-01) · m4-eth-v1.0 (lokal, Repo-Gate offen) ·
+Purged-CV-Nachtrag `out/m4_cv/` ·
+Letzter Eintrag: 2026-12-05.*
